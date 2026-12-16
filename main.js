@@ -1,0 +1,493 @@
+/* Steve 2day — site behavior
+   - Header state and mobile menu
+   - Active section in the menu and the 01–04 index
+   - Fade-in on scroll
+   - Explore slider: arrows, drag, progress bar
+   - Optional video reel behind the hero (Media/5. Video/reel-1.mp4, reel-2.mp4 ...) */
+
+(function () {
+  "use strict";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasIO = "IntersectionObserver" in window;
+
+  /* ---------- Header ---------- */
+  const header = $(".site-header");
+  const toggle = $(".menu-toggle");
+  const menuLabel = $("[data-menu-label]");
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function setMenu(open) {
+    header.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    menuLabel.textContent = open ? "Close menu" : "Open menu";
+    document.body.classList.toggle("is-locked", open);
+  }
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  $("#site-nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+  });
+  window.matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
+
+  /* ---------- Active section ---------- */
+  const navLinks = $$(".site-nav a, .section-index a");
+  const sections = $$("main > section[id]");
+  if (hasIO) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        navLinks.forEach((a) => {
+          const on = a.getAttribute("href") === id;
+          a.classList.toggle("is-active", on);
+          if (on) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => io.observe(s));
+  }
+
+  /* ---------- Section index: full in the hero, slim after, hidden at the footer ---------- */
+  const index = $(".section-index");
+  if (index && hasIO) {
+    new IntersectionObserver(([e]) => index.classList.toggle("is-compact", !e.isIntersecting), { threshold: 0.35 })
+      .observe($("#home"));
+    new IntersectionObserver(([e]) => index.classList.toggle("is-hidden", e.isIntersecting))
+      .observe($(".site-footer"));
+  }
+
+  /* ---------- Fade-in on scroll ---------- */
+  const reveals = $$("[data-reveal]");
+  if (hasIO && !reduceMotion) {
+    reveals.forEach((el) => {
+      const siblings = [...el.parentElement.children].filter((c) => c.hasAttribute("data-reveal"));
+      el.style.setProperty("--i", Math.min(siblings.indexOf(el), 6));
+    });
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealIO.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    reveals.forEach((el) => revealIO.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* ---------- Explore slider ---------- */
+  const slider = $("[data-slider]");
+  if (slider) {
+    const track = $("[data-slider-track]", slider);
+    const bar = $("[data-slider-bar]", slider);
+    const prev = $("[data-slider-prev]", slider);
+    const next = $("[data-slider-next]", slider);
+    const cards = $$(".card", track);
+
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+
+    function update() {
+      const max = track.scrollWidth - track.clientWidth;
+      const visible = track.clientWidth / track.scrollWidth;
+      const pos = max > 0 ? track.scrollLeft / max : 0;
+      bar.style.width = Math.max(visible * 100, 12) + "%";
+      bar.style.transform = `translateX(${pos * (100 / Math.max(visible, 0.12) - 100)}%)`;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      slider.classList.toggle("is-static", max <= 2);
+    }
+
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+
+    // Drag with the mouse on desktop (touch scrolls natively)
+    let startX = 0, startScroll = 0, moved = false, down = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false;
+      startX = e.clientX; startScroll = track.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) { moved = true; track.classList.add("is-dragging"); }
+      track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      track.classList.remove("is-dragging");
+      // settle on the nearest card
+      const s = step();
+      track.scrollTo({ left: Math.round(track.scrollLeft / s) * s, behavior: "smooth" });
+    });
+    // a drag should not open the card's link
+    track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  }
+
+  /* ---------- Hero video reel (optional) ----------
+     Clips named reel-1.mp4, reel-2.mp4 ... in "Media/5. Video" play one after
+     another with a crossfade. Nothing happens if the folder is empty. */
+  const REEL_DIR = "Media/5. Video/";
+  const REEL_MAX = 8;
+  const CLIP_SECONDS = 7;
+  const reelBox = $(".hero-reel");
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+
+  function probe(src) {
+    return new Promise((resolve) => {
+      const v = document.createElement("video");
+      v.muted = true;
+      v.preload = "metadata";
+      v.onloadedmetadata = () => resolve(true);
+      v.onerror = () => resolve(false);
+      v.src = src;
+    });
+  }
+
+  async function findClips() {
+    const clips = [];
+    for (let n = 1; n <= REEL_MAX; n++) {
+      const src = encodeURI(`${REEL_DIR}reel-${n}.mp4`);
+      if (!(await probe(src))) break;
+      clips.push(src);
+    }
+    return clips;
+  }
+
+  function startReel(clips) {
+    const layers = [0, 1].map(() => {
+      const v = document.createElement("video");
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.className = "reel-clip";
+      reelBox.appendChild(v);
+      return v;
+    });
+    const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    let idx = 0, active = 0, visible = true;
+
+    layers[0].src = clips[0];
+    layers[0].classList.add("is-on");
+    play(layers[0]);
+    reelBox.classList.add("has-clips");
+
+    if (clips.length > 1) {
+      layers[1].src = clips[1];
+      setInterval(() => {
+        if (!visible || document.hidden) return;
+        idx = (idx + 1) % clips.length;
+        const old = layers[active];
+        active = 1 - active;
+        const v = layers[active];
+        if (v.getAttribute("src") !== clips[idx]) v.src = clips[idx];
+        v.currentTime = 0;
+        play(v);
+        v.classList.add("is-on");
+        old.classList.remove("is-on");
+        setTimeout(() => { old.pause(); old.src = clips[(idx + 1) % clips.length]; }, 1000);
+      }, CLIP_SECONDS * 1000);
+    }
+
+    // pause when the hero is out of view, to save battery
+    if (hasIO) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible) play(layers[active]); else layers.forEach((v) => v.pause());
+      }).observe($("#home"));
+    }
+  }
+
+  if (reelBox && !reduceMotion && !saveData) {
+    findClips().then((clips) => { if (clips.length) startReel(clips); });
+  }
+
+  /* ---------- Hero photo carousel ----------
+     Each photo shows for 6 seconds, then crossfades to the next.
+     Pauses when Home is out of view or the tab is hidden. */
+  const slides = $$(".hero-slide");
+  if (slides.length > 1 && !reduceMotion) {
+    let current = 0, heroVisible = true;
+    // start the first photo's camera move on load (it is marked "on" in the HTML)
+    slides[0].classList.remove("is-on");
+    void slides[0].offsetWidth;            // make the browser register the start position first
+    requestAnimationFrame(() => slides[0].classList.add("is-on"));
+    if (hasIO) new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($("#home"));
+    setInterval(() => {
+      if (!heroVisible || document.hidden) return;
+      slides[current].classList.remove("is-on");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("is-on");
+    }, 6000);
+  }
+
+  /* ---------- Text animations ----------
+     Splits text into lines / letters so CSS can animate them.
+     Screen readers still get the plain text through aria-label. */
+  function splitLetters(el) {
+    const text = el.textContent;
+    el.setAttribute("aria-label", text);
+    const wrap = document.createElement("span");
+    wrap.className = "split";
+    wrap.setAttribute("aria-hidden", "true");
+    [...text].forEach((ch, i) => {
+      const s = document.createElement("span");
+      s.className = ch === " " ? "ch ch-space" : "ch";
+      s.textContent = ch === " " ? " " : ch;
+      s.style.setProperty("--c", i);
+      wrap.appendChild(s);
+    });
+    el.textContent = "";
+    el.appendChild(wrap);
+  }
+
+  if (!reduceMotion) {
+    // Home title: each line slides up from behind a mask
+    $$(".hero-title > span").forEach((line, i) => {
+      const inner = document.createElement("span");
+      inner.className = "line-inner";
+      inner.style.setProperty("--l", i);
+      while (line.firstChild) inner.appendChild(line.firstChild);
+      line.appendChild(inner);
+    });
+    // Slogan: letters appear one by one
+    const tagline = $(".hero-tagline");
+    if (tagline) {
+      splitLetters(tagline);
+      // number each letter by word and by place in its word, so words can land on the beat
+      let w = 0, wc = 0;
+      $$(".ch", tagline).forEach((ch) => {
+        if (ch.classList.contains("ch-space")) { w++; wc = 0; return; }
+        ch.style.setProperty("--w", w);
+        ch.style.setProperty("--wc", wc++);
+      });
+      // when the intro has landed, start the slow groove wave
+      setTimeout(() => tagline.classList.add("is-grooving"), 3200);
+    }
+    // Explore card titles: letters lift on hover
+    $$(".card-title").forEach(splitLetters);
+
+    requestAnimationFrame(() => document.documentElement.classList.add("intro"));
+  }
+
+  /* ---------- Signal cable: slogan line -> "discover the story" stripe ----------
+     A thin line runs from the red line at the slogan to the scroll stripe.
+     A red pulse travels along it; when it arrives, the stripe draws down. */
+  const heroEl = $("#home");
+  const taglineEl = $(".hero-tagline");
+  const cueLine = $(".scroll-cue-line");
+  if (heroEl && taglineEl && cueLine && !reduceMotion) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "hero-cable");
+    svg.setAttribute("aria-hidden", "true");
+    const track = document.createElementNS(NS, "path");
+    track.setAttribute("class", "cable-track");
+    const pulse = document.createElementNS(NS, "path");
+    pulse.setAttribute("class", "cable-pulse");
+    pulse.setAttribute("pathLength", "100");
+    svg.append(track, pulse);
+
+    function drawCable() {
+      const h = heroEl.getBoundingClientRect();
+      const t = taglineEl.getBoundingClientRect();
+      const c = cueLine.getBoundingClientRect();
+      const listen = $(".hero-listen");
+      const lb = listen ? listen.getBoundingClientRect().bottom - h.top : 0;
+      const dash = parseFloat(getComputedStyle(taglineEl, "::before").width) || 40;
+      const stacked = getComputedStyle(taglineEl).flexDirection === "column";
+
+      // start: just under the slogan's red line
+      const x0 = stacked ? t.left + t.width / 2 - h.left : t.left - h.left + dash / 2;
+      const y0 = (stacked ? t.bottom : t.top + t.height / 2) - h.top + 3;
+      // end: the top of the scroll stripe
+      const xc = c.left + c.width / 2 - h.left;
+      const yc = c.top - h.top;
+
+      let d;
+      if (Math.abs(xc - x0) < 4) {
+        d = `M ${xc} ${y0} V ${yc}`;
+      } else {
+        const r = 18;
+        const yRun = Math.min(Math.max(lb + 22, y0 + r * 2), yc - r);
+        const dir = xc > x0 ? 1 : -1;
+        d = `M ${x0} ${y0} V ${yRun - r} Q ${x0} ${yRun} ${x0 + r * dir} ${yRun} ` +
+            `H ${xc - r * dir} Q ${xc} ${yRun} ${xc} ${yRun + r} V ${yc}`;
+      }
+      svg.setAttribute("viewBox", `0 0 ${h.width} ${h.height}`);
+      track.setAttribute("d", d);
+      pulse.setAttribute("d", d);
+    }
+
+    function startCable() {
+      heroEl.insertBefore(svg, $(".hero-content", heroEl));
+      drawCable();
+      heroEl.classList.add("is-linked");   // starts pulse and stripe on the same clock
+    }
+    // join in just before the scroll cue fades in at the end of the intro
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(startCable, 1900));
+    let rz;
+    window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawCable, 100); }, { passive: true });
+  }
+
+  /* ---------- Footer year ---------- */
+  const year = $("[data-year]");
+  if (year) year.textContent = new Date().getFullYear();
+})();
+
+/* =========================================================
+   Merged from the Vercel trial site (2026-12-16)
+   ========================================================= */
+(() => {
+  "use strict";
+
+  /* ---- Sound toggle: a small synthesized groove at 124 BPM, the same tempo the slogan moves to.
+     Nothing plays until the visitor presses the button. ---- */
+  const btn = document.querySelector("[data-sound]");
+  const label = document.querySelector("[data-sound-label]");
+  if (btn) {
+    const BPM = 124;
+    const sixteenth = 60 / BPM / 4;
+    let ac = null, master = null, timer = null, nextT = 0, step = 0, noiseBuf = null, playing = false;
+
+    const noise = () => {
+      if (noiseBuf) return noiseBuf;
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return noiseBuf;
+    };
+    const kick = (t) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(160, t);
+      o.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.4);
+    };
+    const hat = (t, open) => {
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), len = open ? 0.18 : 0.04;
+      s.buffer = noise(); f.type = "highpass"; f.frequency.value = 7500;
+      g.gain.setValueAtTime(open ? 0.16 : 0.06, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + len + 0.02);
+    };
+    const clap = (t) => {
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = noise(); f.type = "bandpass"; f.frequency.value = 1600; f.Q.value = 1.2;
+      g.gain.setValueAtTime(0.24, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.18);
+    };
+    const bass = (t, hz) => {
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = "sawtooth"; o.frequency.value = hz; f.type = "lowpass";
+      f.frequency.setValueAtTime(700, t);
+      f.frequency.exponentialRampToValueAtTime(120, t + 0.2);
+      g.gain.setValueAtTime(0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + 0.24);
+    };
+    const hit = (s, t) => {
+      if (s % 4 === 0) kick(t);
+      if (s % 4 === 2) hat(t, true); else if (s % 2 === 1) hat(t, false);
+      if (s === 4 || s === 12) clap(t);
+      if (s === 3 || s === 6) bass(t, 55);
+      if (s === 10) bass(t, 65.41);
+      if (s === 15) bass(t, 49);
+    };
+    const tick = () => {
+      while (nextT < ac.currentTime + 0.15) {
+        hit(step, nextT + (step % 2 ? sixteenth * 0.1 : 0)); // a touch of swing
+        nextT += sixteenth;
+        step = (step + 1) % 16;
+      }
+    };
+    const start = () => {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      master = ac.createGain();
+      master.gain.value = 0;
+      master.gain.setTargetAtTime(0.5, ac.currentTime, 0.05);
+      master.connect(ac.destination);
+      nextT = ac.currentTime + 0.06;
+      step = 0;
+      timer = setInterval(tick, 25);
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+      const m = master;
+      if (m) {
+        m.gain.setTargetAtTime(0, ac.currentTime, 0.04);
+        setTimeout(() => { try { m.disconnect(); } catch (e) { /* already gone */ } }, 400);
+      }
+    };
+    const set = (on) => {
+      playing = on;
+      document.body.classList.toggle("sound-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? "Sound on" : "Sound off";
+    };
+    btn.addEventListener("click", () => {
+      try {
+        if (playing) { stop(); set(false); } else { start(); set(true); }
+      } catch (e) { set(false); }
+    });
+    // stop the loop when a real player starts, so two sounds never clash
+    document.addEventListener("s2d:player", () => { if (playing) { stop(); set(false); } });
+  }
+
+  /* ---- Click-to-load players: the SoundCloud/Spotify iframe only loads on click ---- */
+  document.querySelectorAll(".player-load[data-embed]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const box = b.parentElement;
+      const f = document.createElement("iframe");
+      f.src = b.dataset.embed;
+      f.title = b.dataset.embedTitle || "Player";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      f.loading = "lazy";
+      f.style.height = (b.dataset.embedHeight || 450) + "px";
+      box.classList.add("is-loaded");
+      box.replaceChildren(f);
+      f.focus();
+      document.dispatchEvent(new Event("s2d:player"));
+    });
+  });
+
+  /* ---- Signup: not connected to a mailing service yet ---- */
+  const form = document.querySelector("[data-signup]");
+  if (form) {
+    const status = form.querySelector("[data-signup-status]");
+    const input = form.querySelector("input[type=email]");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!input.checkValidity()) {
+        status.textContent = "Please enter a valid email address.";
+        input.focus();
+        return;
+      }
+      status.textContent = "Thanks! The list opens soon. Until then, follow along on Instagram.";
+      input.value = "";
+    });
+  }
+})();
