@@ -1476,3 +1476,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   .header-socials svg { width: 25px; height: 25px; }
   .header-socials .socials-label img { width: 30px; height: 30px; }
 }
+
+/* ---- Footer motto: display font, so it stands apart from the footer menu ---- */
+.footer-motto {
+  font: 900 clamp(1.125rem, 2.2vw, 1.625rem)/1.1 var(--f-display);
+  letter-spacing: -0.01em;
+  padding-left: 0;
+  margin: 0.75rem 0 1rem;
+}
+@media (max-width: 520px) {
+  .footer-motto { font-size: 1rem; letter-spacing: 0; white-space: normal; }
+}
