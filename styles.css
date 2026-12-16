@@ -1466,10 +1466,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   .poem blockquote span + span { margin-top: 0.25em; }
 }
 
-/* ---- Header socials: bigger icons inside the white circles ---- */
-.header-socials svg { width: 26px; height: 26px; }
-.header-socials .socials-label img { width: 30px; height: 30px; }
+/* ---- Social circles: icons fill about 70% of the circle ---- */
+.socials svg,
+.header-socials svg { width: 30px; height: 30px; }
+.socials-label img,
+.header-socials .socials-label img { width: 36px; height: 36px; }
+.menu-socials svg { width: 32px; height: 32px; }
 @media (max-width: 860px) {
-  .header-socials svg { width: 22px; height: 22px; }
-  .header-socials .socials-label img { width: 26px; height: 26px; }
+  .header-socials svg { width: 25px; height: 25px; }
+  .header-socials .socials-label img { width: 30px; height: 30px; }
 }
