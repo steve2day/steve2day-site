@@ -1465,3 +1465,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .poem blockquote span { padding-left: 1.1em; text-indent: -1.1em; }
   .poem blockquote span + span { margin-top: 0.25em; }
 }
+
+/* ---- Header socials: bigger icons inside the white circles ---- */
+.header-socials svg { width: 26px; height: 26px; }
+.header-socials .socials-label img { width: 30px; height: 30px; }
+@media (max-width: 860px) {
+  .header-socials svg { width: 22px; height: 22px; }
+  .header-socials .socials-label img { width: 26px; height: 26px; }
+}
