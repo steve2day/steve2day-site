@@ -1362,7 +1362,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .notes-bg {
   position: absolute;
   inset: 0;
-  background: url("Media/studio-room.jpg") 50% 70% / cover no-repeat;
+  background: url("Media/studio-room.webp") 50% 70% / cover no-repeat;
   filter: grayscale(0.6);
   opacity: 0.35;
 }
