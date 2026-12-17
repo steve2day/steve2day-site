@@ -348,6 +348,121 @@
     window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawCable, 100); }, { passive: true });
   }
 
+  /* ---------- Story line: the "discover the story" stripe runs on through every section ----------
+     A faint white line leaves the scroll cue, bends to the left margin and runs down past
+     each section label. While you scroll, red fills it up to the middle of the screen, with a
+     glowing tip; each section's node lights up when the red line reaches it. */
+  const mainEl = $("#main");
+  const cueEl = $(".scroll-cue");
+  const labels = $$(".section .section-label");
+  if (mainEl && cueEl && labels.length) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "story-line");
+    svg.setAttribute("aria-hidden", "true");
+    const track = document.createElementNS(NS, "path");
+    track.setAttribute("class", "story-line-track");
+    const fill = document.createElementNS(NS, "path");
+    fill.setAttribute("class", "story-line-fill");
+    const nodeGroup = document.createElementNS(NS, "g");
+    const head = document.createElementNS(NS, "circle");
+    head.setAttribute("class", "story-line-head");
+    head.setAttribute("r", "4");
+    svg.append(track, fill, nodeGroup, head);
+    mainEl.append(svg);
+
+    let total = 0, lut = [], nodes = [];
+
+    function drawLine() {
+      const m = mainEl.getBoundingClientRect();
+      const top = (el) => el.getBoundingClientRect().top - m.top;
+      const c = cueEl.getBoundingClientRect();
+      const hero = $("#home");
+      const firstInner = $(".section .container");
+
+      // the rail sits in the left margin, just before the section content
+      const cs = getComputedStyle(firstInner);
+      const contentLeft = firstInner.getBoundingClientRect().left - m.left + parseFloat(cs.paddingLeft);
+      const x = Math.round(Math.max(10, contentLeft - Math.min(40, contentLeft * 0.5)));
+
+      const x0 = c.left + c.width / 2 - m.left;
+      const y0 = c.bottom - m.top + 14;
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom - m.top : y0 + 40;
+      const yBend = Math.max(y0 + 30, heroBottom + 10);
+      const yEnd = top(labels[labels.length - 1]) + labels[labels.length - 1].offsetHeight / 2;
+      const r = 28;
+      const dir = x < x0 ? -1 : 1;
+
+      const d = `M ${x0} ${y0} V ${yBend} Q ${x0} ${yBend + r} ${x0 + r * dir} ${yBend + r} ` +
+                `H ${x - r * dir} Q ${x} ${yBend + r} ${x} ${yBend + r * 2} V ${yEnd}`;
+
+      svg.setAttribute("viewBox", `0 0 ${m.width} ${m.height}`);
+      svg.style.height = m.height + "px";
+      track.setAttribute("d", d);
+      fill.setAttribute("d", d);
+      total = fill.getTotalLength();
+      fill.style.strokeDasharray = `${total} ${total}`;
+
+      // length lookup by height, so the red can follow the scroll position
+      lut = [];
+      for (let s = 0; s <= total; s += 8) lut.push([s, fill.getPointAtLength(s).y]);
+      lut.push([total, fill.getPointAtLength(total).y]);
+
+      nodeGroup.textContent = "";
+      nodes = labels.map((label) => {
+        const y = top(label) + label.offsetHeight / 2;
+        const dot = document.createElementNS(NS, "circle");
+        dot.setAttribute("class", "story-line-node");
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+        dot.setAttribute("r", "5");
+        nodeGroup.append(dot);
+        return { y, dot, label };
+      });
+      update();
+    }
+
+    function lengthAt(y) {
+      if (!lut.length || y <= lut[0][1]) return 0;
+      for (let i = 1; i < lut.length; i++) {
+        if (lut[i][1] >= y) {
+          const [s0, y0] = lut[i - 1], [s1, y1] = lut[i];
+          return y1 === y0 ? s1 : s0 + (s1 - s0) * (y - y0) / (y1 - y0);
+        }
+      }
+      return total;
+    }
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const m = mainEl.getBoundingClientRect();
+      const y = window.innerHeight * 0.55 - m.top;   // the red follows a point just under mid-screen
+      const len = lengthAt(y);
+      fill.style.strokeDashoffset = total - len;
+      const p = fill.getPointAtLength(len);
+      head.setAttribute("cx", p.x);
+      head.setAttribute("cy", p.y);
+      svg.classList.toggle("is-running", len > 2 && len < total - 2);
+      nodes.forEach((n) => {
+        const on = y >= n.y - 1;
+        n.dot.classList.toggle("is-lit", on);
+        n.label.classList.toggle("is-lit", on);
+      });
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    let rzLine;
+    const redraw = () => { clearTimeout(rzLine); rzLine = setTimeout(drawLine, 120); };
+    window.addEventListener("resize", redraw, { passive: true });
+    window.addEventListener("load", redraw);
+    if ("ResizeObserver" in window) new ResizeObserver(redraw).observe(mainEl);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(drawLine);
+    setTimeout(drawLine, 3600);   // again once the intro animation has settled the scroll cue
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

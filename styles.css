@@ -1487,3 +1487,58 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) {
   .footer-motto { font-size: 1rem; letter-spacing: 0; white-space: normal; }
 }
+
+/* ---------- Story line: the scroll stripe runs on through every section ----------
+   Drawn by main.js. Faint white track, red fill that follows the scroll,
+   a glowing tip, and a node at every section label that lights up once reached. */
+#main { position: relative; }
+.story-line {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+.story-line-track {
+  fill: none;
+  stroke: rgba(247, 247, 245, 0.16);
+  stroke-width: 1;
+}
+.story-line-fill {
+  fill: none;
+  stroke: var(--c-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(224, 58, 72, 0.75));
+}
+.story-line-head {
+  fill: var(--c-red);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(224, 58, 72, 1));
+  transition: opacity 250ms ease;
+}
+.story-line.is-running .story-line-head { opacity: 1; }
+.story-line-node {
+  fill: var(--c-bg);
+  stroke: rgba(247, 247, 245, 0.4);
+  stroke-width: 1.5;
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+.story-line-node.is-lit {
+  fill: var(--c-red);
+  stroke: var(--c-red);
+  filter: drop-shadow(0 0 6px rgba(224, 58, 72, 0.9));
+}
+/* the Explore cards slide over the line */
+.explore .slider-track { position: relative; z-index: 2; }
+.section-label > span { transition: text-shadow 400ms ease; }
+.section-label.is-lit > span { text-shadow: 0 0 14px rgba(224, 58, 72, 0.85); }
+@media (prefers-reduced-motion: no-preference) {
+  /* the tip beats along with the slogan line (124 BPM) */
+  .story-line.is-running .story-line-head { animation: story-beat 484ms ease-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes story-beat {
+  0%   { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
