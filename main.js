@@ -403,9 +403,19 @@
       total = fill.getTotalLength();
       fill.style.strokeDasharray = `${total} ${total}`;
 
-      // length lookup by height, so the red can follow the scroll position
+      // length lookup by height, so the red can follow the scroll position.
+      // The first stretch (drop, bend, the long horizontal run, second bend) has almost no
+      // height, so following the height would fill it in a flash. Spread it evenly over the
+      // scroll from the top of the page until the rail turns down; after that the red follows
+      // the real height, so each section node still lights at the right moment.
+      const yJoin = yBend + r * 2;
+      const sJoin = Math.max(1, total - (yEnd - yJoin));
+      const yTop = window.innerHeight * 0.55 - (m.top + window.scrollY);   // the follow point before any scroll
+      const yStart = Math.min(y0, yTop);
       lut = [];
-      for (let s = 0; s <= total; s += 8) lut.push([s, fill.getPointAtLength(s).y]);
+      for (let s = 0; s <= total; s += 8) {
+        lut.push([s, s <= sJoin ? yStart + (yJoin - yStart) * (s / sJoin) : fill.getPointAtLength(s).y]);
+      }
       lut.push([total, fill.getPointAtLength(total).y]);
 
       nodeGroup.textContent = "";
