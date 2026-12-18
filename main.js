@@ -586,6 +586,7 @@
   function loadPlayer(b, byClick) {
     const box = b.parentElement;
     if (!box || box.classList.contains("is-loaded")) return;
+    if (b.hasAttribute("data-sc")) { buildScPlayer(b, box, byClick); return; }
     const f = document.createElement("iframe");
     // only start playing by itself when the visitor clicked
     f.src = byClick ? b.dataset.embed : b.dataset.embed.replace("auto_play=true", "auto_play=false");
@@ -599,6 +600,119 @@
       document.dispatchEvent(new Event("s2d:player"));
     }
   }
+  /* SoundCloud: a dark player of our own, driven by SoundCloud's widget API (the iframe stays hidden) */
+  function loadScApi() {
+    if (window.SC && window.SC.Widget) return Promise.resolve();
+    if (loadScApi.p) return loadScApi.p;
+    loadScApi.p = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://w.soundcloud.com/player/api.js";
+      s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return loadScApi.p;
+  }
+  const fmt = (ms) => { const t = Math.floor((ms || 0) / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+
+  function buildScPlayer(b, box, byClick) {
+    box.classList.add("is-loaded", "sc");
+    box.innerHTML = `
+      <div class="sc-now">
+        <span class="sc-art"></span>
+        <div class="sc-main">
+          <p class="sc-kicker">Now playing</p>
+          <p class="sc-title">Loading the sets…</p>
+          <div class="sc-row">
+            <button class="sc-btn" type="button" data-sc-prev aria-label="Previous set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
+            <button class="sc-btn sc-play" type="button" data-sc-play aria-label="Play">${ICON_PLAY}</button>
+            <button class="sc-btn" type="button" data-sc-next aria-label="Next set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+            <span class="sc-time"><span data-sc-pos>0:00</span> / <span data-sc-dur>0:00</span></span>
+          </div>
+          <div class="sc-bar" data-sc-bar role="slider" aria-label="Position" tabindex="0"><span></span></div>
+        </div>
+      </div>
+      <ol class="sc-list" data-sc-list></ol>`;
+    const f = document.createElement("iframe");
+    f.className = "sc-frame";
+    f.title = b.dataset.embedTitle || "SoundCloud";
+    f.allow = "autoplay; encrypted-media";
+    f.setAttribute("aria-hidden", "true");
+    f.tabIndex = -1;
+    f.src = b.dataset.embed.replace("auto_play=true", "auto_play=false").replace("visual=true", "visual=false");
+    box.appendChild(f);
+
+    const $q = (sel) => box.querySelector(sel);
+    const art = $q(".sc-art"), title = $q(".sc-title"), playBtn = $q("[data-sc-play]");
+    const posEl = $q("[data-sc-pos]"), durEl = $q("[data-sc-dur]"), bar = $q("[data-sc-bar]"), fill = $q("[data-sc-bar] span");
+    const list = $q("[data-sc-list]");
+    let sounds = [], current = 0, duration = 0, playing = false;
+
+    loadScApi().then(() => {
+      const w = window.SC.Widget(f);
+      const setPlaying = (p) => {
+        playing = p;
+        playBtn.innerHTML = p ? ICON_PAUSE : ICON_PLAY;
+        playBtn.setAttribute("aria-label", p ? "Pause" : "Play");
+        box.classList.toggle("is-playing", p);
+      };
+      const showCurrent = () => {
+        w.getCurrentSound((s) => {
+          if (!s) return;
+          title.textContent = s.title || "";
+          const a = (s.artwork_url || (s.user && s.user.avatar_url) || "").replace("-large", "-t500x500");
+          art.style.backgroundImage = a ? `url("${a}")` : "";
+          duration = s.duration || 0;
+          durEl.textContent = fmt(duration);
+        });
+        w.getCurrentSoundIndex((i) => {
+          current = i;
+          list.querySelectorAll("li").forEach((li, n) => li.classList.toggle("is-current", n === i));
+        });
+      };
+      const renderList = () => {
+        list.innerHTML = "";
+        sounds.forEach((s, i) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<button type="button"><span class="sc-n">${String(i + 1).padStart(2, "0")}</span><span class="sc-t"></span><span class="sc-d">${s.duration ? fmt(s.duration) : ""}</span></button>`;
+          li.querySelector(".sc-t").textContent = s.title || "Set " + (i + 1);
+          li.querySelector("button").addEventListener("click", () => {
+            w.skip(i);
+            document.dispatchEvent(new Event("s2d:player"));
+          });
+          list.appendChild(li);
+        });
+      };
+      w.bind(window.SC.Widget.Events.READY, () => {
+        w.getSounds((s) => { sounds = s || []; renderList(); showCurrent(); });
+        // titles of later sets arrive a little later
+        setTimeout(() => w.getSounds((s) => { sounds = s || sounds; renderList(); showCurrent(); }), 2500);
+        if (byClick) w.play();
+      });
+      w.bind(window.SC.Widget.Events.PLAY, () => { setPlaying(true); showCurrent(); document.dispatchEvent(new Event("s2d:player")); });
+      w.bind(window.SC.Widget.Events.PAUSE, () => setPlaying(false));
+      w.bind(window.SC.Widget.Events.FINISH, () => setPlaying(false));
+      w.bind(window.SC.Widget.Events.PLAY_PROGRESS, (e) => {
+        posEl.textContent = fmt(e.currentPosition);
+        fill.style.transform = `scaleX(${e.relativePosition || 0})`;
+      });
+      playBtn.addEventListener("click", () => w.toggle());
+      $q("[data-sc-prev]").addEventListener("click", () => w.prev());
+      $q("[data-sc-next]").addEventListener("click", () => w.next());
+      bar.addEventListener("click", (e) => {
+        const r = bar.getBoundingClientRect();
+        if (duration) w.seekTo(((e.clientX - r.left) / r.width) * duration);
+      });
+      bar.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        w.getPosition((p) => w.seekTo(Math.max(0, p + (e.key === "ArrowRight" ? 10000 : -10000))));
+      });
+    }).catch(() => {
+      title.textContent = "The player did not load. Listen on SoundCloud instead.";
+    });
+  }
+
   const playerButtons = document.querySelectorAll(".player-load[data-embed]");
   playerButtons.forEach((b) => b.addEventListener("click", () => loadPlayer(b, true)));
   if ("IntersectionObserver" in window) {
