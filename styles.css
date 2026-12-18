@@ -442,7 +442,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .slider-track::-webkit-scrollbar { display: none; }
 .slider-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 @media (min-width: 1280px) {
-  .slider-track { padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
+  .slider-track {
+    padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    /* snap the cards to the same left edge as the heading, not to the screen edge */
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  }
 }
 
 .card { flex: 0 0 min(80vw, 34rem); scroll-snap-align: start; }
