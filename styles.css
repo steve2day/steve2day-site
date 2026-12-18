@@ -1466,17 +1466,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .poem blockquote span + span { margin-top: 0.25em; }
 }
 
-/* ---- Social circles: icons fill about half of the circle ---- */
-.socials svg,
-.header-socials svg { width: 22px; height: 22px; }
-.socials-label img,
-.header-socials .socials-label img { width: 26px; height: 26px; }
-.menu-socials svg { width: 24px; height: 24px; }
-@media (max-width: 860px) {
-  .header-socials svg { width: 19px; height: 19px; }
-  .header-socials .socials-label img { width: 22px; height: 22px; }
-}
-
 /* ---- Footer motto: display font, so it stands apart from the footer menu ---- */
 .footer-motto {
   font: 900 clamp(1.125rem, 2.2vw, 1.625rem)/1.1 var(--f-display);
@@ -1541,4 +1530,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes story-beat {
   0%   { transform: scale(1.5); }
   100% { transform: scale(1); }
+}
+
+/* ---- Social circles: small and minimal (thin outline, no fill) ---- */
+.socials a,
+.header-socials a,
+.site-nav .menu-socials a {
+  width: 32px; height: 32px;
+  background: transparent;
+  border: 1px solid var(--c-line-strong);
+  color: var(--c-text);
+}
+.socials a:hover,
+.header-socials a:hover,
+.site-nav .menu-socials a:hover { background: transparent; border-color: var(--c-red); color: var(--c-red); }
+.socials svg,
+.header-socials svg,
+.menu-socials svg { width: 15px; height: 15px; }
+.socials-label img,
+.header-socials .socials-label img { width: 17px; height: 17px; filter: none; }
+.socials-label a:hover img { opacity: 0.7; }
+.socials, .header-socials { gap: 0.5rem; }
+.socials-label::before { height: 16px; }
+@media (max-width: 860px) {
+  .site-nav .menu-socials a { width: 36px; height: 36px; }
+  .menu-socials svg { width: 16px; height: 16px; }
 }
