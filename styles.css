@@ -714,21 +714,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-listen {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 52px;
+  gap: 0.55rem;
+  min-height: 38px;
   margin-top: clamp(2rem, 5vh, 3rem);
-  padding: 0 1.75rem 0 1.25rem;
+  padding: 0 1.15rem 0 0.9rem;
   border: 1px solid var(--c-red);
   border-radius: 999px;
   background: var(--c-accent);
   color: var(--c-text);
-  font: 700 0.875rem var(--f-mono);
-  letter-spacing: 0.2em;
+  font: 700 0.6875rem var(--f-mono);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 250ms ease, transform 250ms var(--ease), box-shadow 250ms ease;
 }
-.hero-listen svg { width: 18px; height: 18px; fill: currentColor; }
+.hero-listen svg { width: 14px; height: 14px; fill: currentColor; }
 .hero-listen:hover {
   background: var(--c-red);
   transform: translateY(-2px);
@@ -1164,34 +1164,34 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-sound {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  min-height: 52px;
-  padding: 0 1.4rem 0 1.2rem;
+  gap: 0.55rem;
+  min-height: 38px;
+  padding: 0 1.05rem 0 0.9rem;
   border: 1px solid var(--c-line-strong);
   border-radius: 999px;
   background: rgba(3, 7, 10, 0.45);
   backdrop-filter: blur(6px);
   color: var(--c-text);
-  font: 500 0.75rem var(--f-mono);
-  letter-spacing: 0.18em;
+  font: 500 0.6875rem var(--f-mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
   transition: border-color 250ms ease, background-color 250ms ease;
 }
 .hero-sound:hover { border-color: var(--c-text); }
 .hero-sound[aria-pressed="true"] { border-color: var(--c-red); background: rgba(166, 30, 45, 0.18); }
-.eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
-.eq i { width: 3px; height: 4px; border-radius: 1px; background: currentColor; transition: height 200ms ease; }
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.eq i { width: 2px; height: 3px; border-radius: 1px; background: currentColor; transition: height 200ms ease; }
 .sound-on .eq i { background: var(--c-red); animation: eq 242ms ease-in-out infinite alternate; }
 .sound-on .eq i:nth-child(2) { animation-delay: -80ms; animation-duration: 484ms; }
 .sound-on .eq i:nth-child(3) { animation-delay: -160ms; animation-duration: 363ms; }
-@keyframes eq { from { height: 3px; } to { height: 14px; } }
+@keyframes eq { from { height: 2px; } to { height: 11px; } }
 @media (max-width: 860px) {
   .hero-actions { justify-content: center; margin-top: clamp(1.75rem, 5vh, 2.5rem); }
 }
 @media (max-width: 380px) {
-  .hero-actions .hero-listen { padding: 0 1.25rem 0 1rem; letter-spacing: 0.16em; }
-  .hero-sound { padding: 0 1.1rem 0 1rem; letter-spacing: 0.14em; }
+  .hero-actions .hero-listen { padding: 0 1rem 0 0.8rem; letter-spacing: 0.12em; }
+  .hero-sound { padding: 0 0.9rem 0 0.8rem; letter-spacing: 0.1em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .hero-sound { opacity: 0; }
