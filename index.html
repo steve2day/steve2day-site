@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218e">
+  <link rel="stylesheet" href="styles.css?v=20261218f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -172,7 +172,7 @@
           </li>
           <li class="card">
             <a class="card-link" href="#music">
-              <span class="card-media card-media-empty"></span>
+              <span class="card-media" style="--img: url('Media/studio-room.webp'); --img-pos: 50% 70%"></span>
               <span class="card-body">
                 <span class="card-num">05</span>
                 <span class="card-title">Original music</span>
@@ -214,8 +214,8 @@
           <h2 class="section-label" id="sets-title"><span>04</span> DJ sets</h2>
           <p class="section-intro">UK garage shuffle in, groove techno out. Built to keep a room moving.</p>
         </div>
-        <div class="player" data-reveal>
-          <!-- The SoundCloud player only loads when a visitor clicks, so no third-party cookies before that -->
+        <div class="player player-photo" style="--img: url('Media/site/steve2day-hero.webp')" data-reveal>
+          <!-- The SoundCloud player loads when the section scrolls into view (or on click) -->
           <button class="player-load" type="button" data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/steve2day&amp;color=%23e03a48&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=true" data-embed-title="Steve 2day on SoundCloud" data-embed-height="450">
             <span class="player-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
             <span class="player-text">
@@ -236,7 +236,7 @@
           <p class="section-intro">Groove techno with rap, UK garage, pop and poetry in it. Made in one room, played in many.</p>
         </div>
         <div class="release" data-reveal>
-          <div class="player player-tall">
+          <div class="player player-tall player-photo" style="--img: url('Media/studio-room.webp')">
             <button class="player-load" type="button" data-embed="https://open.spotify.com/embed/artist/3yJPn16f9e6lj1H1jZYzuh?utm_source=generator&amp;theme=0" data-embed-title="Steve 2day on Spotify" data-embed-height="452">
               <span class="player-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span class="player-text">
@@ -435,6 +435,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261217d" defer></script>
+  <script src="main.js?v=20261218f" defer></script>
 </body>
 </html>

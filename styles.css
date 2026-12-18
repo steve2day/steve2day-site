@@ -462,7 +462,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .card-media {
   position: absolute;
   inset: 0;
-  background: var(--img) center / cover no-repeat, var(--c-primary);
+  background: var(--img) var(--img-pos, center) / cover no-repeat, var(--c-primary);
   filter: grayscale(0.35) brightness(0.55);
   transition: transform 1200ms var(--ease), filter 600ms ease;
 }
@@ -1578,4 +1578,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .explore .card-link { aspect-ratio: 4 / 5; }
   .explore .card-title { font-size: clamp(1.25rem, 1.9vw, 1.875rem); line-height: 1.05; white-space: nowrap; }
   .explore .slider-controls { display: none; }
+}
+
+/* ---- Players: a darkened photo behind the box until the player has loaded ---- */
+.player-photo:not(.is-loaded) {
+  background:
+    linear-gradient(rgba(8, 12, 20, 0.72), rgba(8, 12, 20, 0.82)),
+    var(--img) center 35% / cover no-repeat,
+    var(--c-primary);
 }

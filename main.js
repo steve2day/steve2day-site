@@ -582,22 +582,33 @@
     document.addEventListener("s2d:player", () => { if (playing) { stop(); set(false); } });
   }
 
-  /* ---- Click-to-load players: the SoundCloud/Spotify iframe only loads on click ---- */
-  document.querySelectorAll(".player-load[data-embed]").forEach((b) => {
-    b.addEventListener("click", () => {
-      const box = b.parentElement;
-      const f = document.createElement("iframe");
-      f.src = b.dataset.embed;
-      f.title = b.dataset.embedTitle || "Player";
-      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      f.loading = "lazy";
-      f.style.height = (b.dataset.embedHeight || 450) + "px";
-      box.classList.add("is-loaded");
-      box.replaceChildren(f);
+  /* ---- Players: the SoundCloud/Spotify iframe loads when it scrolls near, or on click ---- */
+  function loadPlayer(b, byClick) {
+    const box = b.parentElement;
+    if (!box || box.classList.contains("is-loaded")) return;
+    const f = document.createElement("iframe");
+    // only start playing by itself when the visitor clicked
+    f.src = byClick ? b.dataset.embed : b.dataset.embed.replace("auto_play=true", "auto_play=false");
+    f.title = b.dataset.embedTitle || "Player";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    f.style.height = (b.dataset.embedHeight || 450) + "px";
+    box.classList.add("is-loaded");
+    box.replaceChildren(f);
+    if (byClick) {
       f.focus();
       document.dispatchEvent(new Event("s2d:player"));
-    });
-  });
+    }
+  }
+  const playerButtons = document.querySelectorAll(".player-load[data-embed]");
+  playerButtons.forEach((b) => b.addEventListener("click", () => loadPlayer(b, true)));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { io.unobserve(e.target); loadPlayer(e.target, false); }
+      });
+    }, { rootMargin: "400px 0px" });
+    playerButtons.forEach((b) => io.observe(b));
+  }
 
   /* ---- Signup: not connected to a mailing service yet ---- */
   const form = document.querySelector("[data-signup]");
