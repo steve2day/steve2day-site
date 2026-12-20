@@ -1663,6 +1663,47 @@ ul { margin: 0; padding: 0; list-style: none; }
   .tile-wide .tile-title { font-size: 1rem; }
   .tile-wide .tile-sub { font-size: 0.6875rem; }
 
-  .player-tall { min-height: 352px; }
-  .player-tall.is-loaded { min-height: 352px; }
+  .player-tall { min-height: 152px; }
+  .player-tall.is-loaded { min-height: 152px; }
+}
+
+/* ---------- Phones, round two: tighter still ----------
+   Explore is a shortcut to the three sections right below it, so phones skip it.
+   Compact Spotify player, release links without their descriptions,
+   Connect as a 3 x 2 grid of names, and the signup on one line. */
+@media (max-width: 520px) {
+  .section { padding: 2.5rem 0; }
+  .section-label { margin-bottom: 1rem; }
+  .section-top { margin-bottom: 1.25rem; gap: 0.75rem; }
+
+  .explore { display: none; }
+
+  .story-photo { aspect-ratio: 16 / 10; }
+  .story-inner { gap: 1.5rem; }
+  .story-copy p + p { margin-top: 0.85rem; }
+
+  .release { gap: 1.25rem; }
+  .player-tall .player-load { flex-direction: row; text-align: left; gap: 1rem; }
+  .player-tall .player-icon { width: 52px; height: 52px; flex: none; }
+  .player-tall .player-icon svg { width: 22px; height: 22px; }
+  .player-tall .player-title { font-size: 1.125rem; }
+  .release-title { font-size: 2rem; }
+  .streams { margin-top: 0.75rem; }
+  .extras { margin-top: 1rem; }
+  .extras a { padding: 0.7rem 0; }
+  .extra-sub { display: none; }
+
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .tile { min-height: 4.5rem; padding: 0.75rem 0.35rem; }
+  .tile-icon { width: 2.75rem; }
+  .tile-title { font-size: 0.6875rem; letter-spacing: 0.06em; }
+  .tile-sub { display: none; }
+  .tile-wide .tile { min-height: 5rem; }
+  .tile-wide .tile-sub { display: block; font-size: 0.625rem; }
+  .signup { gap: 0.75rem; padding: 1.25rem; }
+  .signup-field { flex-direction: row; }
+  .signup input, .signup button { min-height: 46px; }
+  .signup button { padding: 0 1.1rem; }
+
+  .footer-inner { gap: 1.25rem; padding-top: 2rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
 }
