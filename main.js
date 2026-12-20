@@ -592,7 +592,9 @@
     f.src = byClick ? b.dataset.embed : b.dataset.embed.replace("auto_play=true", "auto_play=false");
     f.title = b.dataset.embedTitle || "Player";
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.style.height = (b.dataset.embedHeight || 450) + "px";
+    const h = Number(b.dataset.embedHeight) || 450;
+    // phones get the shorter Spotify layout, so the page doesn't run on
+    f.style.height = (window.matchMedia("(max-width: 520px)").matches ? Math.min(h, 352) : h) + "px";
     box.classList.add("is-loaded");
     box.replaceChildren(f);
     if (byClick) {
