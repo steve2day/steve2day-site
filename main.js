@@ -98,12 +98,22 @@
     const tabs = $$(".listen-tabs a");
     const phone = window.matchMedia("(max-width: 520px)");
     const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
-    const mark = (i) => tabs.forEach((t, n) => {
+    // the section is as tall as the open tab, so short tabs leave no gap
+    let current = 0;
+    const fit = () => {
+      track.style.height = phone.matches ? slides[current].firstElementChild.offsetHeight + "px" : "";
+    };
+    const mark = (i) => { current = Math.max(0, Math.min(i, slides.length - 1)); fit(); tabs.forEach((t, n) => {
       t.classList.toggle("is-active", n === i);
       if (n === i) t.setAttribute("aria-current", "true");
       else t.removeAttribute("aria-current");
-    });
+    }); };
     mark(0);
+    phone.addEventListener("change", () => { track.scrollLeft = 0; mark(0); });
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(fit);   // players and fonts load later
+      slides.forEach((el) => ro.observe(el.firstElementChild));
+    }
     track.addEventListener("scroll", () => {
       if (phone.matches) mark(Math.round(track.scrollLeft / step()));
     }, { passive: true });

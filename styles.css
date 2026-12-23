@@ -1820,3 +1820,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* phones: clear space between the red line's bend and the story photo */
 @media (max-width: 520px) { .story { padding-top: 4.25rem; } }
+
+/* carousel: height follows the open tab (set by main.js); slim focus ring on the tabs */
+@media (max-width: 520px) {
+  .listen-track { align-items: flex-start; overflow-y: hidden; transition: height 300ms var(--ease); }
+  .listen-tabs a:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: -4px; }
+}
+@media (prefers-reduced-motion: reduce) { .listen-track { transition: none; } }
