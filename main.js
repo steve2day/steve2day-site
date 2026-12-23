@@ -397,7 +397,8 @@
       // the rail sits in the left margin, just before the section content
       const cs = getComputedStyle(firstInner);
       const contentLeft = firstInner.getBoundingClientRect().left - m.left + parseFloat(cs.paddingLeft);
-      const x = Math.round(Math.max(10, contentLeft - Math.min(40, contentLeft * 0.5)));
+      // phones: close to the edge, with clear space before the numbers
+      const x = phoneMq.matches ? 12 : Math.round(Math.max(10, contentLeft - Math.min(40, contentLeft * 0.5)));
 
       const x0 = c.left + c.width / 2 - m.left;
       const y0 = c.bottom - m.top + 14;

@@ -1745,3 +1745,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .footer-nav { flex-wrap: nowrap; justify-content: center; gap: clamp(0.4rem, 2.2vw, 0.75rem); }
   .footer-nav a { font-size: clamp(0.6875rem, 3.2vw, 0.875rem); letter-spacing: 0.04em; }
 }
+
+/* phones: more room between the red line and the numbers and text */
+@media (max-width: 520px) {
+  .section > .container { padding-left: 2.25rem; }
+  .videos { margin-left: -2.25rem; padding-left: 2.25rem; scroll-padding-left: 2.25rem; }
+  .release .streams { column-gap: 1.1rem; }
+}
