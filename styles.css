@@ -1724,3 +1724,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   .footer-inner { gap: 1.25rem; padding-top: 2rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---------- Phones, round three: DJ sets and release ----------
+   The latest set without its description, three tracks visible in the player
+   (the rest scrolls), and no extra links under the release. */
+@media (max-width: 520px) {
+  .latest-set { gap: 1rem; margin-bottom: 1.5rem; }
+  .latest-set-text { display: none; }
+  .latest-set .streams { gap: 0 1.5rem; }
+  .sc-list { margin-top: 1rem; max-height: 7.75rem; }
+  .sets .text-link { margin-top: 1rem; }
+  .extras { display: none; }
+}
+
+/* narrow phones: keep the Join button inside its box and the footer menu on one line */
+@media (max-width: 520px) {
+  .signup-field { min-width: 0; }
+  .signup input { flex: 1 1 0; width: auto; min-width: 0; }
+  .signup button { flex: none; }
+  .footer-nav { flex-wrap: nowrap; justify-content: center; gap: clamp(0.4rem, 2.2vw, 0.75rem); }
+  .footer-nav a { font-size: clamp(0.6875rem, 3.2vw, 0.875rem); letter-spacing: 0.04em; }
+}

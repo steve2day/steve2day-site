@@ -355,6 +355,20 @@
   const mainEl = $("#main");
   const cueEl = $(".scroll-cue");
   const labels = $$(".section .section-label");
+
+  /* phones skip Explore (CSS), so number the sections that are really shown */
+  const phoneMq = window.matchMedia("(max-width: 520px)");
+  const shownLabels = () => labels.filter((l) => l.offsetHeight > 0);
+  labels.forEach((l) => { const n = l.querySelector("span"); if (n) n.dataset.num = n.textContent; });
+  const numberSections = () => {
+    shownLabels().forEach((l, i) => {
+      const n = l.querySelector("span");
+      if (n) n.textContent = phoneMq.matches ? String(i + 2).padStart(2, "0") : n.dataset.num;
+    });
+  };
+  numberSections();
+  phoneMq.addEventListener("change", numberSections);
+
   if (mainEl && cueEl && labels.length) {
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
@@ -419,7 +433,7 @@
       lut.push([total, fill.getPointAtLength(total).y]);
 
       nodeGroup.textContent = "";
-      nodes = labels.map((label) => {
+      nodes = shownLabels().map((label) => {
         const y = top(label) + label.offsetHeight / 2;
         const dot = document.createElementNS(NS, "circle");
         dot.setAttribute("class", "story-line-node");
