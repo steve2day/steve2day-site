@@ -1301,7 +1301,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .latest-set-media .video-play { position: relative; }
 .latest-set-media:hover .video-play { background: var(--c-accent); border-color: var(--c-red); transform: scale(1.08); }
 .latest-set-title { margin-top: 0.75rem; font: 900 clamp(1.75rem, 3.6vw, 2.75rem)/1 var(--f-display); letter-spacing: -0.02em; text-transform: uppercase; }
-.latest-set-text { margin-top: 1rem; font: 400 0.9375rem/1.6 var(--f-display); color: var(--c-muted); max-width: 32rem; }
+.latest-set-text { margin-top: 1rem; font: 400 0.9375rem/1.75 var(--f-mono); color: var(--c-muted); max-width: 32rem; }
 @media (max-width: 860px) { .latest-set { grid-template-columns: 1fr; } }
 
 /* ---- 05 Original music ---- */
