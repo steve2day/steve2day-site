@@ -45,18 +45,21 @@
 
   /* ---------- Active section ---------- */
   const navLinks = $$(".site-nav a, .section-index a");
-  const sections = $$("main > section[id], .listen-track > section[id]");
+  const sections = $$("main > section[id], .listen");
+  let inListen = false, openTab = "#music";   // The sound lights up the menu link of its open tab
+  const lightNav = (id) => navLinks.forEach((a) => {
+    const href = a.getAttribute("href");
+    const on = href === id || (inListen && href === "#listen");
+    a.classList.toggle("is-active", on);
+    if (on) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
   if (hasIO) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const id = "#" + entry.target.id;
-        navLinks.forEach((a) => {
-          const on = a.getAttribute("href") === id;
-          a.classList.toggle("is-active", on);
-          if (on) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
+        inListen = entry.target.id === "listen";
+        lightNav(inListen ? openTab : "#" + entry.target.id);
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => io.observe(s));
@@ -90,46 +93,47 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- Phones: Music, DJ sets and Live as one swipe carousel ---------- */
+  /* ---------- The sound: Music, DJ sets and Live as one carousel with tabs ---------- */
   const listen = $("[data-listen]");
   if (listen) {
     const track = $("[data-listen-track]");
     const slides = [...track.children].filter((el) => el.id);
     const tabs = $$(".listen-tabs a");
-    const phone = window.matchMedia("(max-width: 520px)");
     const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
     // the section is as tall as the open tab, so short tabs leave no gap
     let current = 0;
     const fit = () => {
-      track.style.height = phone.matches ? Math.ceil(slides[current].firstElementChild.getBoundingClientRect().height) + "px" : "";
+      track.style.height = Math.ceil(slides[current].firstElementChild.getBoundingClientRect().height) + "px";
     };
-    const mark = (i) => { current = Math.max(0, Math.min(i, slides.length - 1)); fit(); tabs.forEach((t, n) => {
+    const mark = (i) => { current = Math.max(0, Math.min(i, slides.length - 1)); fit(); openTab = "#" + slides[current].id; if (inListen) lightNav(openTab); tabs.forEach((t, n) => {
       t.classList.toggle("is-active", n === i);
       if (n === i) t.setAttribute("aria-current", "true");
       else t.removeAttribute("aria-current");
     }); };
     mark(0);
-    phone.addEventListener("change", () => { track.scrollLeft = 0; mark(0); });
+    window.addEventListener("resize", () => { track.scrollTo({ left: current * step(), behavior: "instant" }); }, { passive: true });
+    let jumping = 0;   // while a click slides past a tab, don't light that tab up
     if ("ResizeObserver" in window) {
       const ro = new ResizeObserver(fit);   // players and fonts load later
       slides.forEach((el) => ro.observe(el.firstElementChild));
     }
     track.addEventListener("scroll", () => {
-      if (phone.matches) mark(Math.round(track.scrollLeft / step()));
+      if (Date.now() > jumping) mark(Math.round(track.scrollLeft / step()));
     }, { passive: true });
     const show = (i, smooth) => {
       const behavior = smooth && !reduceMotion ? "smooth" : "instant";
+      jumping = Date.now() + 700;
       track.scrollTo({ left: i * step(), behavior });
       mark(i);
     };
     const toTop = (smooth) => {
-      const y = $(".listen-head").getBoundingClientRect().top + window.scrollY - $(".site-header").offsetHeight - 12;
+      const y = $(".listen-head").getBoundingClientRect().top + window.scrollY - $(".site-header").offsetHeight - (window.innerWidth > 520 ? 40 : 12);
       window.scrollTo({ top: y, behavior: smooth && !reduceMotion ? "smooth" : "instant" });
     };
     // tabs swipe in place; menu, Listen and footer links also scroll to the carousel
     document.addEventListener("click", (e) => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a || !phone.matches) return;
+      if (!a) return;
       const i = slides.findIndex((el) => "#" + el.id === a.getAttribute("href"));
       if (i < 0) return;
       e.preventDefault();
@@ -138,7 +142,7 @@
       if (!isTab) toTop(true);
     });
     const start = slides.findIndex((el) => "#" + el.id === location.hash);
-    if (start >= 0) window.addEventListener("load", () => { if (phone.matches) { show(start); toTop(); } });
+    if (start >= 0) window.addEventListener("load", () => { show(start); toTop(); });
   }
 
   /* ---------- Explore slider ---------- */

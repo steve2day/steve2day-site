@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223k">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,11 +97,8 @@
   <nav class="section-index" aria-label="Sections">
     <a href="#home"><span class="index-num">01</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Home</span></a>
     <a href="#story"><span class="index-num">02</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Story</span></a>
-    <a href="#explore"><span class="index-num">03</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Explore</span></a>
-    <a href="#music"><span class="index-num">04</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Music</span></a>
-    <a href="#sets"><span class="index-num">05</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">DJ sets</span></a>
-    <a href="#live"><span class="index-num">06</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Live</span></a>
-    <a href="#connect"><span class="index-num">07</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Connect</span></a>
+    <a href="#listen"><span class="index-num">03</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">The sound</span></a>
+    <a href="#connect"><span class="index-num">04</span><span class="index-sep" aria-hidden="true">|</span><span class="index-label">Connect</span></a>
   </nav>
 
   <main id="main">
@@ -156,70 +153,17 @@
       </div>
     </aside>
 
-    <!-- ============ 03 EXPLORE ============ -->
-    <section class="section explore" id="explore" aria-labelledby="explore-title">
-      <div class="container section-top" data-reveal>
-        <h2 class="section-label" id="explore-title"><span>03</span> Explore</h2>
-        <p class="section-intro">Three sides of the same sound. Original productions, DJ sets and live experimentation.</p>
-      </div>
-
-      <div class="slider" data-slider>
-        <ul class="slider-track" data-slider-track>
-          <li class="card">
-            <a class="card-link" href="#music">
-              <span class="card-media" style="--img: url('Media/studio-room.webp'); --img-pos: 50% 70%"></span>
-              <span class="card-body">
-                <span class="card-num">04</span>
-                <span class="card-title">Original music</span>
-                <span class="card-cta">Stream the music <span aria-hidden="true">↓</span></span>
-              </span>
-            </a>
-          </li>
-          <li class="card">
-            <a class="card-link" href="#sets">
-              <span class="card-media" style="--img: url('Media/site/steve2day-hero.webp')"></span>
-              <span class="card-body">
-                <span class="card-num">05</span>
-                <span class="card-title">DJ sets</span>
-                <span class="card-cta">Listen to the sets <span aria-hidden="true">↓</span></span>
-              </span>
-            </a>
-          </li>
-          <li class="card">
-            <a class="card-link" href="#live">
-              <span class="card-media" style="--img: url('Media/site/DSC00922.webp')"></span>
-              <span class="card-body">
-                <span class="card-num">06</span>
-                <span class="card-title">Becoming (a)live</span>
-                <span class="card-cta">Watch performances <span aria-hidden="true">↓</span></span>
-              </span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="container slider-controls">
-          <div class="slider-progress" aria-hidden="true"><span data-slider-bar></span></div>
-          <div class="slider-buttons">
-            <button class="slider-btn" type="button" data-slider-prev aria-label="Previous">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            </button>
-            <button class="slider-btn" type="button" data-slider-next aria-label="Next">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Music, DJ sets and Live: three sections on wide screens, one swipe carousel on phones -->
-    <div class="listen" data-listen>
+<!-- ============ 03 THE SOUND: Music, DJ sets and Live as one carousel with tabs ============ -->
+    <div class="listen" id="listen" data-listen>
       <div class="container listen-head">
-        <h2 class="section-label"><span>03</span> The sound</h2>
+        <div class="section-top listen-top">
+          <h2 class="section-label"><span>03</span> The sound</h2>
+          <p class="section-intro">Three sides of the same sound. Original productions, DJ sets and live experimentation.</p>
+        </div>
         <nav class="listen-tabs" aria-label="The sound">
-          <a class="is-active" href="#music">Music</a>
-          <a href="#sets">DJ sets</a>
-          <a href="#live">Live</a>
+          <a class="is-active" href="#music" style="--img: url('Media/studio-room.webp'); --img-pos: 50% 78%"><span class="tab-title"><span class="tab-long">Original </span>music</span></a>
+          <a href="#sets" style="--img: url('Media/site/steve2day-hero.webp'); --img-pos: 50% 30%"><span class="tab-title">DJ sets</span></a>
+          <a href="#live" style="--img: url('Media/site/DSC00922.webp'); --img-pos: 50% 35%"><span class="tab-title">Live</span></a>
         </nav>
       </div>
       <div class="listen-track" data-listen-track>
@@ -340,7 +284,7 @@
     <section class="section connect" id="connect" aria-labelledby="connect-title">
       <div class="container">
         <div class="section-top" data-reveal>
-          <h2 class="section-label" id="connect-title"><span>07</span> Connect</h2>
+          <h2 class="section-label" id="connect-title"><span>04</span> Connect</h2>
           <p class="section-intro">Music, performances, updates and bookings. Follow the journey, listen to the music or get in touch.</p>
         </div>
 
@@ -443,6 +387,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261223k" defer></script>
+  <script src="main.js?v=20261224c" defer></script>
 </body>
 </html>

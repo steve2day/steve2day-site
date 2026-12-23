@@ -1757,7 +1757,6 @@ ul { margin: 0; padding: 0; list-style: none; }
    On wider screens the wrappers disappear and the three stay normal sections. */
 .listen, .listen-track { display: contents; }
 .listen-head { display: none; }
-.listen-track > .section:first-child, .listen + .section { border-top: 1px solid var(--c-line); }
 
 @media (max-width: 520px) {
   .listen { display: block; padding: 2.5rem 0; background: var(--g-right); border-top: 1px solid var(--c-line); }
@@ -1839,3 +1838,53 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* phones: more space between the Spotify player and the featured track */
 @media (max-width: 520px) { .listen .release { gap: 2.5rem; } }
+
+/* ---------- The sound: the carousel on tablets and desktops ----------
+   Three photo tabs with the open one lit; the content slides sideways below. */
+.listen { display: block; border-top: 1px solid var(--c-line); background: var(--g-left); }
+.listen-head { display: block; }
+@media (max-width: 520px) {
+  .listen { background: var(--g-right); }
+  .listen .listen-top { display: block; margin: 0; }
+  .listen .listen-top .section-label { margin-bottom: 1rem; }
+  .listen .listen-top .section-intro, .tab-long { display: none; }
+}
+@media (min-width: 521px) {
+  .listen { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+  .listen .listen-top { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .listen-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.7vw, 1.5rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .listen-tabs a {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    height: clamp(6.5rem, 12vw, 10.5rem); border: 1px solid var(--c-line);
+    color: var(--c-text); text-decoration: none; text-align: center;
+  }
+  .listen-tabs a::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--img) var(--img-pos, center) / cover no-repeat;
+    filter: grayscale(1) brightness(0.35);
+    transition: filter 400ms ease, transform 900ms var(--ease);
+  }
+  .listen-tabs a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--c-red); transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease);
+  }
+  .listen-tabs a:hover::before { filter: grayscale(0.3) brightness(0.5); transform: scale(1.04); }
+  .listen-tabs a.is-active { border-color: var(--c-line-strong); }
+  .listen-tabs a.is-active::before { filter: grayscale(0) brightness(0.6); }
+  .listen-tabs a.is-active::after { transform: scaleX(1); }
+  .tab-title { position: relative; font: 900 clamp(1.05rem, 2vw, 1.75rem)/1.05 var(--f-display); letter-spacing: -0.02em; text-transform: uppercase; }
+
+  .listen-track {
+    display: flex; align-items: flex-start; gap: var(--gutter);
+    width: calc(min(100%, var(--container)) - 2 * var(--gutter)); margin-inline: auto;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    transition: height 400ms var(--ease);
+  }
+  .listen-track::-webkit-scrollbar { display: none; }
+  .listen-track > .section { flex: 0 0 100%; min-width: 0; padding: 0; border: 0; background: none; scroll-snap-align: start; scroll-snap-stop: always; }
+  .listen-track > .section > .container { max-width: none; padding: 0; }
+  .listen-track .section-top { display: none; }
+  .listen .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+}
+@media (prefers-reduced-motion: reduce) { .listen-track, .listen-tabs a::before, .listen-tabs a::after { transition: none; } }
