@@ -430,7 +430,12 @@
 
     function drawLine() {
       const m = mainEl.getBoundingClientRect();
-      const top = (el) => el.getBoundingClientRect().top - m.top;
+      // layout position, so titles still sliding in don't push their dot down
+      const midY = (el) => {
+        let y = el.offsetHeight / 2;
+        for (let n = el; n && n !== mainEl; n = n.offsetParent) y += n.offsetTop;
+        return y;
+      };
       const c = cueEl.getBoundingClientRect();
       const hero = $("#home");
       const firstInner = $(".section .container");
@@ -445,7 +450,7 @@
       const y0 = c.bottom - m.top + 14;
       const heroBottom = hero ? hero.getBoundingClientRect().bottom - m.top : y0 + 40;
       const yBend = Math.max(y0 + 30, heroBottom + 10);
-      const yEnd = top(labels[labels.length - 1]) + labels[labels.length - 1].offsetHeight / 2;
+      const yEnd = midY(labels[labels.length - 1]);
       const r = 28;
       const dir = x < x0 ? -1 : 1;
 
@@ -476,7 +481,7 @@
 
       nodeGroup.textContent = "";
       nodes = shownLabels().map((label) => {
-        const y = top(label) + label.offsetHeight / 2;
+        const y = midY(label);
         const dot = document.createElementNS(NS, "circle");
         dot.setAttribute("class", "story-line-node");
         dot.setAttribute("cx", x);

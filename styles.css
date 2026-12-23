@@ -1817,3 +1817,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .listen .videos > li:first-child .video { grid-template-columns: minmax(0, 1fr); }
   .listen .videos > li:first-child .video-sub { grid-column: 1; }
 }
+
+/* phones: clear space between the red line's bend and the story photo */
+@media (max-width: 520px) { .story { padding-top: 4.25rem; } }
