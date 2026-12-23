@@ -45,7 +45,7 @@
 
   /* ---------- Active section ---------- */
   const navLinks = $$(".site-nav a, .section-index a");
-  const sections = $$("main > section[id]");
+  const sections = $$("main > section[id], .listen-track > section[id]");
   if (hasIO) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -88,6 +88,47 @@
     reveals.forEach((el) => revealIO.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* ---------- Phones: Music, DJ sets and Live as one swipe carousel ---------- */
+  const listen = $("[data-listen]");
+  if (listen) {
+    const track = $("[data-listen-track]");
+    const slides = [...track.children].filter((el) => el.id);
+    const tabs = $$(".listen-tabs a");
+    const phone = window.matchMedia("(max-width: 520px)");
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    const mark = (i) => tabs.forEach((t, n) => {
+      t.classList.toggle("is-active", n === i);
+      if (n === i) t.setAttribute("aria-current", "true");
+      else t.removeAttribute("aria-current");
+    });
+    mark(0);
+    track.addEventListener("scroll", () => {
+      if (phone.matches) mark(Math.round(track.scrollLeft / step()));
+    }, { passive: true });
+    const show = (i, smooth) => {
+      const behavior = smooth && !reduceMotion ? "smooth" : "instant";
+      track.scrollTo({ left: i * step(), behavior });
+      mark(i);
+    };
+    const toTop = (smooth) => {
+      const y = $(".listen-head").getBoundingClientRect().top + window.scrollY - $(".site-header").offsetHeight - 12;
+      window.scrollTo({ top: y, behavior: smooth && !reduceMotion ? "smooth" : "instant" });
+    };
+    // tabs swipe in place; menu, Listen and footer links also scroll to the carousel
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || !phone.matches) return;
+      const i = slides.findIndex((el) => "#" + el.id === a.getAttribute("href"));
+      if (i < 0) return;
+      e.preventDefault();
+      const isTab = a.closest(".listen-tabs");
+      show(i, isTab);
+      if (!isTab) toTop(true);
+    });
+    const start = slides.findIndex((el) => "#" + el.id === location.hash);
+    if (start >= 0) window.addEventListener("load", () => { if (phone.matches) { show(start); toTop(); } });
   }
 
   /* ---------- Explore slider ---------- */
@@ -354,7 +395,7 @@
      glowing tip; each section's node lights up when the red line reaches it. */
   const mainEl = $("#main");
   const cueEl = $(".scroll-cue");
-  const labels = $$(".section .section-label");
+  const labels = $$(".section .section-label, .listen-head .section-label");
 
   /* phones skip Explore (CSS), so number the sections that are really shown */
   const phoneMq = window.matchMedia("(max-width: 520px)");
@@ -609,7 +650,7 @@
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     const h = Number(b.dataset.embedHeight) || 450;
     // phones get the shorter Spotify layout, so the page doesn't run on
-    f.style.height = (window.matchMedia("(max-width: 520px)").matches ? Math.min(h, 152) : h) + "px";
+    f.style.height = (window.matchMedia("(max-width: 520px)").matches ? Math.min(h, 352) : h) + "px";
     box.classList.add("is-loaded");
     box.replaceChildren(f);
     if (byClick) {

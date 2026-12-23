@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223c">
+  <link rel="stylesheet" href="styles.css?v=20261223f">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -207,6 +207,17 @@
     </section>
 
 
+    <!-- Music, DJ sets and Live: three sections on wide screens, one swipe carousel on phones -->
+    <div class="listen" data-listen>
+      <div class="container listen-head">
+        <h2 class="section-label"><span>03</span> The sound</h2>
+        <nav class="listen-tabs" aria-label="The sound">
+          <a class="is-active" href="#music">Music</a>
+          <a href="#sets">DJ sets</a>
+          <a href="#live">Live</a>
+        </nav>
+      </div>
+      <div class="listen-track" data-listen-track>
     <!-- ============ 04 ORIGINAL MUSIC ============ -->
     <section class="section music" id="music" aria-labelledby="music-title">
       <div class="container">
@@ -225,19 +236,13 @@
             </button>
           </div>
           <div class="release-body">
-            <p class="release-kicker">Latest release</p>
-            <!-- Replace with the real release title and year -->
-            <h3 class="release-title">Release title</h3>
-            <p class="release-meta">2026 · single</p>
+            <p class="release-kicker">Featured track</p>
+            <h3 class="release-title">Give Me Some Claps</h3>
+            <p class="release-meta">Steve 2day &amp; PresidentBrie</p>
             <ul class="streams">
               <li><a href="https://open.spotify.com/artist/3yJPn16f9e6lj1H1jZYzuh" target="_blank" rel="noopener">Spotify <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://soundcloud.com/steve2day" target="_blank" rel="noopener">SoundCloud <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a></li>
-            </ul>
-            <ul class="extras">
-              <li><a href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener"><span class="extra-kind">Video</span><span class="extra-title">Official video</span><span class="extra-sub">The visual made for the release</span></a></li>
-              <li><a href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener"><span class="extra-kind">Making of</span><span class="extra-title">How it got made</span><span class="extra-sub">Studio footage and the story behind the track</span></a></li>
-              <li><a href="#notes"><span class="extra-kind">Poem</span><span class="extra-title">The words around it</span><span class="extra-sub">A poem written alongside the release</span></a></li>
             </ul>
           </div>
         </div>
@@ -316,6 +321,8 @@
         </ul>
       </div>
     </section>
+      </div>
+    </div>
 
     <!-- ============ 07 NOTES ============ -->
     <section class="section notes" id="notes" aria-labelledby="notes-title">
@@ -450,6 +457,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261223c" defer></script>
+  <script src="main.js?v=20261223f" defer></script>
 </body>
 </html>
