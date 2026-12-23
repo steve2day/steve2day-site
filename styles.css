@@ -1827,3 +1827,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .listen-tabs a:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: -4px; }
 }
 @media (prefers-reduced-motion: reduce) { .listen-track { transition: none; } }
+
+/* ---------- Quotes: one line of my own between two sections ---------- */
+.quote { position: relative; padding: clamp(5rem, 11vw, 9rem) 0; background: var(--c-bg); border-top: 1px solid var(--c-line); }
+.quote + .section, .quote + .listen { border-top: 1px solid var(--c-line); }
+.quote-text { font: 900 clamp(2.25rem, 7vw, 6rem)/0.98 var(--f-display); letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance; }
+@media (max-width: 520px) {
+  .quote { padding: 3.5rem 0; }
+  .quote > .container { padding-left: 2.25rem; }
+}
