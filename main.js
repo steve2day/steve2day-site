@@ -101,7 +101,7 @@
     // the section is as tall as the open tab, so short tabs leave no gap
     let current = 0;
     const fit = () => {
-      track.style.height = phone.matches ? slides[current].firstElementChild.offsetHeight + "px" : "";
+      track.style.height = phone.matches ? Math.ceil(slides[current].firstElementChild.getBoundingClientRect().height) + "px" : "";
     };
     const mark = (i) => { current = Math.max(0, Math.min(i, slides.length - 1)); fit(); tabs.forEach((t, n) => {
       t.classList.toggle("is-active", n === i);
