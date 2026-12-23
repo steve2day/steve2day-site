@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -241,33 +241,19 @@
           <h2 class="section-label" id="live-title"><span>06</span> Becoming (a)live</h2>
           <p class="section-intro">Pads, loops and a kit. Taking the sound beyond the booth and into something more physical.</p>
         </div>
-        <!-- Replace the links with the real YouTube videos -->
-        <ul class="videos">
-          <li data-reveal>
-            <a class="video" href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener">
-              <span class="video-thumb" style="--img: url('Media/studio-room.webp')"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-              <span class="video-num">01</span>
-              <span class="video-title">Live looping from the studio</span>
-              <span class="video-sub">YouTube <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="video" href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener">
-              <span class="video-thumb" style="--img: url('Media/site/DSC00922.webp')"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-              <span class="video-num">02</span>
-              <span class="video-title">Drums and pads, first take</span>
-              <span class="video-sub">YouTube <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-          <li data-reveal>
-            <a class="video" href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener">
-              <span class="video-thumb" style="--img: url('Media/site/Shelter-Session-Aviothic-Insta-without-Text-e1793372041180.webp')"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
-              <span class="video-num">03</span>
-              <span class="video-title">Hybrid set sketch</span>
-              <span class="video-sub">YouTube <span aria-hidden="true">↗</span></span>
-            </a>
-          </li>
-        </ul>
+        <!-- One link until there are real live videos to show -->
+        <article class="latest-set live-now" data-reveal>
+          <a class="latest-set-media" href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener" aria-label="Steve 2day on YouTube">
+            <img src="Media/studio-room.webp" alt="Steve 2day in the studio with drums, synths and microphones" loading="lazy">
+          </a>
+          <div class="latest-set-body">
+            <h3 class="latest-set-title">Becoming (a)live</h3>
+            <p class="latest-set-text">Pads, loops and a kit. Taking the sound beyond the booth and into something more physical.</p>
+            <div class="streams">
+              <a href="https://www.youtube.com/@Steve_2day" target="_blank" rel="noopener">Follow it on YouTube <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
       </div>
@@ -387,6 +373,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261224c" defer></script>
+  <script src="main.js?v=20261224d" defer></script>
 </body>
 </html>

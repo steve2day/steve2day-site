@@ -1888,3 +1888,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .listen .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
 }
 @media (prefers-reduced-motion: reduce) { .listen-track, .listen-tabs a::before, .listen-tabs a::after { transition: none; } }
+
+/* Live: one block with a link; slim focus ring on the photo tabs */
+.live-now { margin-bottom: 0; }
+.live-now .latest-set-media img { object-position: 50% 70%; }
+@media (max-width: 520px) { .live-now .latest-set-text { display: block; margin-top: 0.75rem; } }
+@media (min-width: 521px) { .listen-tabs a:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: 3px; } }
