@@ -1203,8 +1203,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---- Section backgrounds, alternating ---- */
-.sets  { background: var(--g-right); }
-.music { background: var(--g-left); }
+.sets  { background: var(--g-left); }
+.music { background: var(--g-right); }
 .live  { background: var(--g-right); }
 .connect { background: var(--g-left); }
 
