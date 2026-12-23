@@ -93,7 +93,7 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- The sound: Music, DJ sets and Live as one carousel with tabs ---------- */
+  /* ---------- The sound: Music, Live and DJ sets as one carousel with tabs ---------- */
   const listen = $("[data-listen]");
   if (listen) {
     const track = $("[data-listen-track]");
