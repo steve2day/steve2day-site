@@ -1836,3 +1836,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .quote { padding: 3.5rem 0; }
   .quote > .container { padding-left: 2.25rem; }
 }
+
+/* phones: more space between the Spotify player and the featured track */
+@media (max-width: 520px) { .listen .release { gap: 2.5rem; } }
