@@ -181,7 +181,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .header-inner { grid-template-columns: 1fr auto auto; gap: 0.75rem; }
   .logo img { width: 48px; }
   .header-socials a { width: 40px; height: 40px; }
-  .menu-toggle { display: block; }
+  .menu-toggle { display: block; margin-right: -4px; }   /* bars as far from the edge as the logo */
 
   .site-nav {
     position: fixed;
@@ -833,7 +833,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .header-socials a { width: 36px; height: 36px; }
   .header-socials svg { width: 17px; height: 17px; }
 }
-@media (max-width: 520px) { .header-socials { display: none; } }
+@media (max-width: 520px) { .header-socials { display: none; } .menu-toggle { margin-right: -16px; } }   /* no icons here, so also skip the empty column's gap */
 @media (max-width: 860px) { .site-nav .menu-socials a { min-height: 0; padding: 0; display: grid; } }
 .site-nav ul.menu-socials { display: none; }
 @media (max-width: 860px) {
@@ -890,10 +890,11 @@ ul { margin: 0; padding: 0; list-style: none; }
     grid-template-rows: minmax(1rem, 1fr) auto minmax(1.5rem, 1fr) auto calc(var(--slogan-gap) + 2.4rem) 5rem minmax(0, 1.3fr);
     --slogan-gap: clamp(1.75rem, 5vh, 2.75rem);
     --to-scroll: calc(6.95rem - clamp(1.5rem, 4vh, 3rem));   /* from the bottom of the content to "discover the story" */
-    /* The slogan sits halfway between the name and the buttons, the red line 16px under the slogan, and
-       the buttons halfway between the red line and "discover the story". Both measured from the name down. */
-    --slogan-top: calc(33.333% + var(--to-scroll) / 3 - 19px);
-    --buttons-top: calc(66.667% + var(--to-scroll) * 0.66667 - 12px);
+    /* The slogan sits halfway between the name and the buttons, the red line between the slogan and the
+       buttons (a touch above the middle), and the buttons halfway between the red line and "discover the
+       story". Both are measured from the bottom of the name. */
+    --slogan-top: calc(38.76% + var(--to-scroll) * 0.3876 - 26.7px);
+    --buttons-top: calc(77.52% + var(--to-scroll) * 0.7752 - 27.7px);
     justify-items: center;
     text-align: center;
     padding-inline: var(--gutter);
@@ -915,9 +916,10 @@ ul { margin: 0; padding: 0; list-style: none; }
     align-self: start;
     position: relative;
     top: var(--slogan-top);
+    height: calc(var(--buttons-top) - var(--slogan-top));   /* down to the buttons */
     padding-left: 0.35em;            /* balances the trailing letter-spacing */
   }
-  .hero-tagline::before { order: 2; width: 2.5rem; margin: 11px 0 0 -0.35em; }   /* red line moves under the slogan */
+  .hero-tagline::before { order: 2; width: 2.5rem; margin: auto 0 auto -0.35em; position: relative; top: calc(-7% - 0.18em); }   /* red line moves under the slogan */
   .hero-listen { margin-top: clamp(1.75rem, 5vh, 2.5rem); }
 
   /* even darkening, so centered text reads on every photo */
@@ -1223,7 +1225,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-actions .hero-listen,
   .hero-actions .hero-sound { justify-content: center; white-space: nowrap; pointer-events: auto; }
   /* shorter scroll line, so it starts below the buttons */
-  .scroll-cue-line { height: clamp(24px, calc(9.5vh - 31px), 70px); }
+  .scroll-cue { gap: 0.875rem; }
+  .scroll-cue-line { height: clamp(14px, calc(7.7vh - 29px), 52px); }
 }
 @media (max-width: 380px) {
   .hero-actions .hero-listen { padding: 0 1rem 0 0.8rem; letter-spacing: 0.12em; }
