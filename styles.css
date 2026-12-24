@@ -887,7 +887,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-content {
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: minmax(1rem, 1fr) auto minmax(1.5rem, 1fr) auto auto 5rem minmax(0, 1.3fr);
+    grid-template-rows: minmax(1rem, 1fr) auto minmax(1.5rem, 1fr) auto calc(var(--slogan-gap) + 2.4rem) 5rem minmax(0, 1.3fr);
+    --slogan-gap: clamp(1.75rem, 5vh, 2.75rem);
+    --to-scroll: calc(6.65rem - clamp(1.5rem, 4vh, 3rem));   /* from the bottom of the content to "discover the story" */
     justify-items: center;
     text-align: center;
     padding-inline: var(--gutter);
@@ -898,18 +900,21 @@ ul { margin: 0; padding: 0; list-style: none; }
   /* the tight letter-spacing pushes centred letters to the right: measured per line and balanced */
   .hero-title > span:nth-child(1) { padding-right: 0.049em; }
   .hero-title > span:nth-child(2) { padding-right: 0.076em; }
-  .hero-tagline { grid-row: 5; }
   .hero-title {
     font-size: clamp(4rem, 21vw, 6rem);
     margin-bottom: 0;
   }
   .hero-tagline {
     flex-direction: column;
-    gap: 1rem;
-    margin-top: clamp(1.75rem, 5vh, 2.75rem);
+    gap: 0;
+    /* the slogan's box runs down to the top of the buttons (38px high), so the red line can sit halfway */
+    grid-row: 5 / 8;
+    align-self: start;
+    height: calc(50% + var(--to-scroll) / 2 - 19px - var(--slogan-gap));
+    margin-top: var(--slogan-gap);
     padding-left: 0.35em;            /* balances the trailing letter-spacing */
   }
-  .hero-tagline::before { order: 2; width: 2.5rem; margin-left: -0.35em; }   /* red line moves under the slogan */
+  .hero-tagline::before { order: 2; width: 2.5rem; margin: auto 0 auto -0.35em; position: relative; top: -0.18em; }   /* red line moves under the slogan */
   .hero-listen { margin-top: clamp(1.75rem, 5vh, 2.5rem); }
 
   /* even darkening, so centered text reads on every photo */
@@ -1209,7 +1214,7 @@ ul { margin: 0; padding: 0; list-style: none; }
        the bottom of the content, and the margin carries that on to the scroll text */
     grid-row: 5 / 8;
     align-self: center;
-    margin: 0 0 calc(clamp(1.5rem, 4vh, 3rem) - 6.65rem);
+    margin: 0 0 calc(var(--to-scroll) * -1);
   }
   .hero-actions .hero-listen,
   .hero-actions .hero-sound { justify-content: center; white-space: nowrap; }
