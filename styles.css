@@ -1941,3 +1941,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 520px) { .live-now .latest-set-text { display: block; margin-top: 0.75rem; } }
 @media (min-width: 521px) { .listen-tabs a:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: 3px; } }
+
+/* ---- Desktop hero: the slogan starts right under the name, halfway to the buttons,
+   with the red line halfway between the slogan and the buttons (same idea as on phones) ---- */
+@media (min-width: 861px) {
+  .hero-content { --half: calc((clamp(3rem, 11vh, 6.5rem) + clamp(2rem, 5vh, 3rem)) / 2); }
+  .hero-title { margin-bottom: calc(var(--half) - 3.5px); margin-left: -0.028em; }   /* the S lines up with the text below */
+  .hero-tagline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    height: calc(1.4em + var(--half) + 3.5px);
+  }
+  .hero-tagline::before { order: 2; margin-block: auto; position: relative; top: -0.18em; }
+  .hero-actions { margin-top: 0; }
+}
+/* low browser windows: a shorter scroll line, so the thin line passes well below the buttons */
+@media (min-width: 861px) and (max-height: 820px) { .scroll-cue-line { height: 36px; } }

@@ -369,9 +369,10 @@
       const lb = listen ? listen.getBoundingClientRect().bottom - h.top : 0;
       const dash = parseFloat(getComputedStyle(taglineEl, "::before").width) || 40;
       const stacked = getComputedStyle(taglineEl).flexDirection === "column";
+      const centred = window.matchMedia("(max-width: 860px)").matches;
 
       // start: just under the slogan's red line
-      const x0 = stacked ? t.left + t.width / 2 - h.left : t.left - h.left + dash / 2;
+      const x0 = centred ? t.left + t.width / 2 - h.left : t.left - h.left + dash / 2;
       // (stacked: the red line floats between the slogan's text and the bottom of its box)
       const textH = parseFloat(getComputedStyle(taglineEl).lineHeight) || 20;
       const shift = parseFloat(getComputedStyle(taglineEl, "::before").top) || 0;
