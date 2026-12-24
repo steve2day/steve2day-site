@@ -889,7 +889,10 @@ ul { margin: 0; padding: 0; list-style: none; }
     grid-template-columns: 100%;
     grid-template-rows: minmax(1rem, 1fr) auto minmax(1.5rem, 1fr) auto calc(var(--slogan-gap) + 2.4rem) 5rem minmax(0, 1.3fr);
     --slogan-gap: clamp(1.75rem, 5vh, 2.75rem);
-    --to-scroll: calc(6.65rem - clamp(1.5rem, 4vh, 3rem));   /* from the bottom of the content to "discover the story" */
+    --to-scroll: calc(6.95rem - clamp(1.5rem, 4vh, 3rem));   /* from the bottom of the content to "discover the story" */
+    /* equal gaps: slogan, red line, buttons, "discover the story". Measured from the bottom of the name:
+       two thirds of the way down, plus a third of the slogan's own space, minus the line and button heights */
+    --buttons-top: calc(66.667% + var(--to-scroll) * 0.66667 + var(--slogan-gap) / 3 - 19.5px);
     justify-items: center;
     text-align: center;
     padding-inline: var(--gutter);
@@ -907,10 +910,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-tagline {
     flex-direction: column;
     gap: 0;
-    /* the slogan's box runs down to the top of the buttons (38px high), so the red line can sit halfway */
+    /* the slogan's box runs down to the top of the buttons, so the red line can sit halfway */
     grid-row: 5 / 8;
     align-self: start;
-    height: calc(50% + var(--to-scroll) / 2 - 19px - var(--slogan-gap));
+    height: calc(var(--buttons-top) - var(--slogan-gap));
     margin-top: var(--slogan-gap);
     padding-left: 0.35em;            /* balances the trailing letter-spacing */
   }
@@ -1210,14 +1213,17 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(8rem, 1fr));
-    /* halfway between the name and "discover the story": centred from the name down to
-       the bottom of the content, and the margin carries that on to the scroll text */
     grid-row: 5 / 8;
-    align-self: center;
-    margin: 0 0 calc(var(--to-scroll) * -1);
+    align-self: start;
+    align-content: end;
+    height: calc(var(--buttons-top) + 38px);   /* the buttons sit at the bottom of this box */
+    margin: 0;
+    pointer-events: none;
   }
   .hero-actions .hero-listen,
-  .hero-actions .hero-sound { justify-content: center; white-space: nowrap; }
+  .hero-actions .hero-sound { justify-content: center; white-space: nowrap; pointer-events: auto; }
+  /* shorter scroll line, so it starts below the buttons */
+  .scroll-cue-line { height: clamp(24px, calc(9.5vh - 31px), 70px); }
 }
 @media (max-width: 380px) {
   .hero-actions .hero-listen { padding: 0 1rem 0 0.8rem; letter-spacing: 0.12em; }
@@ -1856,10 +1862,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Quotes: one line of my own between two sections ---------- */
 .quote { position: relative; padding: clamp(5rem, 11vw, 9rem) 0; background: var(--c-bg); border-top: 1px solid var(--c-line); }
 .quote + .section, .quote + .listen { border-top: 1px solid var(--c-line); }
-.quote-text { font: 900 clamp(2.25rem, 7vw, 6rem)/0.98 var(--f-display); letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance; }
+.quote-text { font: 900 clamp(2.25rem, 7vw, 6rem)/0.98 var(--f-display); letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance;
+  text-align: center; padding-right: 0.03em; }   /* the padding balances the tight letter-spacing */
 @media (max-width: 520px) {
   .quote { padding: 3.5rem 0; }
-  .quote > .container { padding-left: 2.25rem; }
+  .quote > .container { padding-inline: 2rem; }   /* same on both sides: exactly in the middle, clear of the red line */
+  .quote-text { font-size: clamp(1.75rem, 9.2vw, 2.25rem); }
 }
 
 /* phones: more space between the Spotify player and the featured track */
