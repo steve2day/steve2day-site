@@ -890,9 +890,10 @@ ul { margin: 0; padding: 0; list-style: none; }
     grid-template-rows: minmax(1rem, 1fr) auto minmax(1.5rem, 1fr) auto calc(var(--slogan-gap) + 2.4rem) 5rem minmax(0, 1.3fr);
     --slogan-gap: clamp(1.75rem, 5vh, 2.75rem);
     --to-scroll: calc(6.95rem - clamp(1.5rem, 4vh, 3rem));   /* from the bottom of the content to "discover the story" */
-    /* equal gaps: slogan, red line, buttons, "discover the story". Measured from the bottom of the name:
-       two thirds of the way down, plus a third of the slogan's own space, minus the line and button heights */
-    --buttons-top: calc(66.667% + var(--to-scroll) * 0.66667 + var(--slogan-gap) / 3 - 19.5px);
+    /* The slogan sits halfway between the name and the buttons, the red line 16px under the slogan, and
+       the buttons halfway between the red line and "discover the story". Both measured from the name down. */
+    --slogan-top: calc(33.333% + var(--to-scroll) / 3 - 19px);
+    --buttons-top: calc(66.667% + var(--to-scroll) * 0.66667 - 12px);
     justify-items: center;
     text-align: center;
     padding-inline: var(--gutter);
@@ -910,14 +911,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-tagline {
     flex-direction: column;
     gap: 0;
-    /* the slogan's box runs down to the top of the buttons, so the red line can sit halfway */
     grid-row: 5 / 8;
     align-self: start;
-    height: calc(var(--buttons-top) - var(--slogan-gap));
-    margin-top: var(--slogan-gap);
+    position: relative;
+    top: var(--slogan-top);
     padding-left: 0.35em;            /* balances the trailing letter-spacing */
   }
-  .hero-tagline::before { order: 2; width: 2.5rem; margin: auto 0 auto -0.35em; position: relative; top: -0.18em; }   /* red line moves under the slogan */
+  .hero-tagline::before { order: 2; width: 2.5rem; margin: 11px 0 0 -0.35em; }   /* red line moves under the slogan */
   .hero-listen { margin-top: clamp(1.75rem, 5vh, 2.5rem); }
 
   /* even darkening, so centered text reads on every photo */

@@ -372,9 +372,7 @@
 
       // start: just under the slogan's red line
       const x0 = stacked ? t.left + t.width / 2 - h.left : t.left - h.left + dash / 2;
-      // (stacked: the red line sits halfway between the slogan's text and the bottom of its box)
-      const textH = parseFloat(getComputedStyle(taglineEl).lineHeight) || 20;
-      const y0 = (stacked ? t.top + (t.height + textH) / 2 - 1 : t.top + t.height / 2) - h.top + 3;
+      const y0 = (stacked ? t.bottom : t.top + t.height / 2) - h.top + 3;
       // end: the top of the scroll stripe
       const xc = c.left + c.width / 2 - h.left;
       const yc = c.top - h.top;
