@@ -894,6 +894,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
   .hero-roles { grid-row: 2; position: relative; top: -0.75rem; margin-bottom: 0; padding-left: 0.14em; }
   .hero-title { grid-row: 4; }
+  /* the tight letter-spacing pushes centred letters to the right: measured per line and balanced */
+  .hero-title > span:nth-child(1) { padding-right: 0.049em; }
+  .hero-title > span:nth-child(2) { padding-right: 0.076em; }
   .hero-tagline { grid-row: 5; }
   .hero-actions { grid-row: 6; }
   .hero-title {
