@@ -1225,7 +1225,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-actions .hero-listen,
   .hero-actions .hero-sound { justify-content: center; white-space: nowrap; pointer-events: auto; }
   /* shorter scroll line, so it starts below the buttons */
-  .scroll-cue { gap: 0.875rem; }
+  .scroll-cue { gap: 0.75rem; }
   .scroll-cue-line { height: clamp(10px, calc(6.7vh - 28.5px), 42px); }
 }
 @media (max-width: 380px) {
@@ -1956,5 +1956,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-tagline::before { order: 2; margin-block: auto; position: relative; top: -0.18em; }
   .hero-actions { margin-top: 0; }
 }
-/* low browser windows: a shorter scroll line, so the thin line passes well below the buttons */
-@media (min-width: 861px) and (max-height: 820px) { .scroll-cue-line { height: 36px; } }
+/* "discover the story" sits in the middle between the line above and the line below it, and the scroll
+   line gets shorter in low windows, so the thin line passes well below the buttons */
+@media (min-width: 861px) {
+  .scroll-cue { gap: 0.75rem; }
+  .scroll-cue-line { height: clamp(32px, calc(24vh - 125px), 110px); }
+}

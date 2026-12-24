@@ -465,7 +465,7 @@
       const x = phoneMq.matches ? 12 : Math.round(Math.max(10, contentLeft - Math.min(40, contentLeft * 0.5)));
 
       const x0 = c.left + c.width / 2 - m.left;
-      const y0 = c.bottom - m.top + 14;
+      const y0 = c.bottom - m.top + 16;
       const heroBottom = hero ? hero.getBoundingClientRect().bottom - m.top : y0 + 40;
       const yBend = Math.max(y0 + 30, heroBottom + 10);
       const yEnd = midY(labels[labels.length - 1]);
