@@ -5,6 +5,9 @@
    - Explore slider: arrows, drag, progress bar
    - Optional video reel behind the hero (Media/5. Video/reel-1.mp4, reel-2.mp4 ...) */
 
+/* Words in the language of the page (set by i18n/build.mjs); English when there is none */
+const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
+
 (function () {
   "use strict";
 
@@ -33,7 +36,7 @@
   function setMenu(open) {
     header.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    menuLabel.textContent = open ? "Close menu" : "Open menu";
+    menuLabel.textContent = tr(open ? "Close menu" : "Open menu");
     document.body.classList.toggle("is-locked", open);
   }
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
@@ -42,6 +45,15 @@
     if (e.key === "Escape" && header.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
   });
   window.matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
+
+  /* ---------- Language menu: closes on Escape or a click elsewhere ---------- */
+  const langMenu = $("[data-lang]");
+  if (langMenu) {
+    document.addEventListener("click", (e) => { if (!langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langMenu.open) { langMenu.open = false; $("summary", langMenu).focus(); }
+    });
+  }
 
   /* ---------- Active section ---------- */
   const navLinks = $$(".site-nav a, .section-index a");
@@ -280,7 +292,7 @@
   /* ---------- Hero video reel (optional) ----------
      Clips named reel-1.mp4, reel-2.mp4 ... in "Media/5. Video" play one after
      another with a crossfade. Nothing happens if the folder is empty. */
-  const REEL_DIR = "Media/5. Video/";
+  const REEL_DIR = "/Media/5. Video/";
   const REEL_MAX = 8;
   const CLIP_SECONDS = 7;
   const reelBox = $(".hero-reel");
@@ -729,7 +741,7 @@
       playing = on;
       document.body.classList.toggle("sound-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      label.textContent = on ? "Sound on" : "Sound off";
+      label.textContent = tr(on ? "Sound on" : "Sound off");
     };
     btn.addEventListener("click", () => {
       try {
@@ -782,15 +794,15 @@
       <div class="sc-now">
         <span class="sc-art"></span>
         <div class="sc-main">
-          <p class="sc-kicker">Now playing</p>
-          <p class="sc-title">Loading the sets…</p>
+          <p class="sc-kicker">${tr("Now playing")}</p>
+          <p class="sc-title">${tr("Loading the sets…")}</p>
           <div class="sc-row">
-            <button class="sc-btn" type="button" data-sc-prev aria-label="Previous set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
-            <button class="sc-btn sc-play" type="button" data-sc-play aria-label="Play">${ICON_PLAY}</button>
-            <button class="sc-btn" type="button" data-sc-next aria-label="Next set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
+            <button class="sc-btn" type="button" data-sc-prev aria-label="${tr("Previous set")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
+            <button class="sc-btn sc-play" type="button" data-sc-play aria-label="${tr("Play")}">${ICON_PLAY}</button>
+            <button class="sc-btn" type="button" data-sc-next aria-label="${tr("Next set")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
             <span class="sc-time"><span data-sc-pos>0:00</span> / <span data-sc-dur>0:00</span></span>
           </div>
-          <div class="sc-bar" data-sc-bar role="slider" aria-label="Position" tabindex="0"><span></span></div>
+          <div class="sc-bar" data-sc-bar role="slider" aria-label="${tr("Position")}" tabindex="0"><span></span></div>
         </div>
       </div>
       <ol class="sc-list" data-sc-list></ol>`;
@@ -814,7 +826,7 @@
       const setPlaying = (p) => {
         playing = p;
         playBtn.innerHTML = p ? ICON_PAUSE : ICON_PLAY;
-        playBtn.setAttribute("aria-label", p ? "Pause" : "Play");
+        playBtn.setAttribute("aria-label", tr(p ? "Pause" : "Play"));
         box.classList.toggle("is-playing", p);
       };
       const showCurrent = () => {
@@ -869,7 +881,7 @@
         w.getPosition((p) => w.seekTo(Math.max(0, p + (e.key === "ArrowRight" ? 10000 : -10000))));
       });
     }).catch(() => {
-      title.textContent = "The player did not load. Listen on SoundCloud instead.";
+      title.textContent = tr("The player did not load. Listen on SoundCloud instead.");
     });
   }
 
@@ -889,11 +901,11 @@
         const on = playing && i === current;
         li.classList.toggle("is-current", i === current);
         li.querySelector(".cat-icon").innerHTML = on ? ICON_PAUSE : ICON_PLAY;
-        btnOf(i).setAttribute("aria-label", (on ? "Pause " : "Play ") + labelOf(i));
+        btnOf(i).setAttribute("aria-label", tr(on ? "Pause " : "Play ") + labelOf(i));
         if (i !== current) li.querySelector(".cat-bar span").style.transform = "";
       });
       cat.querySelector(".cat-play").innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-      toggle.setAttribute("aria-label", (playing ? "Pause " : "Play ") + labelOf(current));
+      toggle.setAttribute("aria-label", tr(playing ? "Pause " : "Play ") + labelOf(current));
     };
     const boot = () => {
       if (booting) return booting;
@@ -933,7 +945,7 @@
         img.classList.add("is-swapping");
         img.onload = img.onerror = () => img.classList.remove("is-swapping");
         img.src = b.dataset.cover;
-        img.alt = "Cover of " + nameOf(i);
+        img.alt = tr("Cover of ") + nameOf(i);
         cat.querySelector("[data-cat-spotify]").href = b.dataset.spotify;
         cat.querySelector("[data-cat-soundcloud]").href = b.dataset.track;
         paint();
@@ -971,11 +983,11 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!input.checkValidity()) {
-        status.textContent = "Please enter a valid email address.";
+        status.textContent = tr("Please enter a valid email address.");
         input.focus();
         return;
       }
-      status.textContent = "Thanks! The list opens soon. Until then, follow along on Instagram.";
+      status.textContent = tr("Thanks! The list opens soon. Until then, follow along on Instagram.");
       input.value = "";
     });
   }
