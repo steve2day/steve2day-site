@@ -352,26 +352,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   65%, 100% { transform: translateY(100%); }
 }
 
-/* Optional video reel behind the hero */
-.hero-reel { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.reel-clip {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 900ms ease;
-}
-.reel-clip.is-on { opacity: 1; }
-.hero-reel.has-clips::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(3, 7, 10, 0.9) 0%, rgba(3, 7, 10, 0.55) 60%, rgba(3, 7, 10, 0.7) 100%),
-    linear-gradient(180deg, transparent 60%, var(--c-bg-2) 100%);
-}
-
 /* ---------- Sections ---------- */
 .section {
   position: relative;
@@ -703,7 +683,14 @@ ul { margin: 0; padding: 0; list-style: none; }
     linear-gradient(90deg, var(--c-bg) 0%, rgba(3, 7, 10, 0.92) 28%, rgba(3, 7, 10, 0.45) 62%, rgba(3, 7, 10, 0.25) 100%),
     linear-gradient(180deg, rgba(3, 7, 10, 0.55) 0%, transparent 25%, transparent 65%, var(--c-bg-2) 100%);
 }
-.hero-reel.has-clips + .hero-photo { display: none; }
+/* the video lies over the photos and under the same dark overlay */
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.95) contrast(1.05) saturate(1.2);
+  opacity: 0; transition: opacity 1200ms ease;
+}
+.hero-video.is-on { opacity: 1; }
+@media (max-width: 860px) { .hero-video { filter: brightness(1.35) contrast(1.05) saturate(1.2); } }
 
 @media (max-width: 860px) {
   .hero-photo::after {

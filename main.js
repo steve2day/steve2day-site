@@ -3,7 +3,7 @@
    - Active section in the menu and the 01–04 index
    - Fade-in on scroll
    - Explore slider: arrows, drag, progress bar
-   - Optional video reel behind the hero (Media/5. Video/reel-1.mp4, reel-2.mp4 ...) */
+   - Video of Steve DJing behind the hero, over the photos */
 
 /* Words in the language of the page (set by i18n/build.mjs); English when there is none */
 const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
@@ -289,81 +289,31 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
     track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
   }
 
-  /* ---------- Hero video reel (optional) ----------
-     Clips named reel-1.mp4, reel-2.mp4 ... in "Media/5. Video" play one after
-     another with a crossfade. Nothing happens if the folder is empty. */
-  const REEL_DIR = "/Media/5. Video/";
-  const REEL_MAX = 8;
-  const CLIP_SECONDS = 7;
-  const reelBox = $(".hero-reel");
+  /* ---------- Hero video ----------
+     A silent loop: the bunker, the basketball court, bass, under the bridge, drums and sax. The photos show first and stay when
+     the video can't play (data saver, reduced motion, low power mode). */
+  const heroPhoto = $(".hero-photo");
   const saveData = !!(navigator.connection && navigator.connection.saveData);
+  let videoOn = false;
 
-  function probe(src) {
-    return new Promise((resolve) => {
-      const v = document.createElement("video");
-      v.muted = true;
-      v.preload = "metadata";
-      v.onloadedmetadata = () => resolve(true);
-      v.onerror = () => resolve(false);
-      v.src = src;
-    });
+  function startHeroVideo() {
+    const tall = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
+    const v = document.createElement("video");
+    v.className = "hero-video";
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.src = tall ? "/Media/site/hero-loop-phone.mp4" : "/Media/site/hero-loop.mp4";
+    const play = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    v.addEventListener("playing", () => { videoOn = true; v.classList.add("is-on"); }, { once: true });
+    heroPhoto.appendChild(v);
+    // plays only while the hero is in view, to save battery
+    if (hasIO) new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else v.pause(); }).observe($("#home"));
+    else play();
   }
 
-  async function findClips() {
-    const clips = [];
-    for (let n = 1; n <= REEL_MAX; n++) {
-      const src = encodeURI(`${REEL_DIR}reel-${n}.mp4`);
-      if (!(await probe(src))) break;
-      clips.push(src);
-    }
-    return clips;
-  }
-
-  function startReel(clips) {
-    const layers = [0, 1].map(() => {
-      const v = document.createElement("video");
-      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-      v.className = "reel-clip";
-      reelBox.appendChild(v);
-      return v;
-    });
-    const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    let idx = 0, active = 0, visible = true;
-
-    layers[0].src = clips[0];
-    layers[0].classList.add("is-on");
-    play(layers[0]);
-    reelBox.classList.add("has-clips");
-
-    if (clips.length > 1) {
-      layers[1].src = clips[1];
-      setInterval(() => {
-        if (!visible || document.hidden) return;
-        idx = (idx + 1) % clips.length;
-        const old = layers[active];
-        active = 1 - active;
-        const v = layers[active];
-        if (v.getAttribute("src") !== clips[idx]) v.src = clips[idx];
-        v.currentTime = 0;
-        play(v);
-        v.classList.add("is-on");
-        old.classList.remove("is-on");
-        setTimeout(() => { old.pause(); old.src = clips[(idx + 1) % clips.length]; }, 1000);
-      }, CLIP_SECONDS * 1000);
-    }
-
-    // pause when the hero is out of view, to save battery
-    if (hasIO) {
-      new IntersectionObserver(([e]) => {
-        visible = e.isIntersecting;
-        if (visible) play(layers[active]); else layers.forEach((v) => v.pause());
-      }).observe($("#home"));
-    }
-  }
-
-  if (reelBox && !reduceMotion && !saveData) {
-    findClips().then((clips) => { if (clips.length) startReel(clips); });
+  if (heroPhoto && !reduceMotion && !saveData) {
+    if (document.readyState === "complete") startHeroVideo();
+    else window.addEventListener("load", startHeroVideo, { once: true });
   }
 
   /* ---------- Hero photo carousel ----------
@@ -378,7 +328,7 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
     requestAnimationFrame(() => slides[0].classList.add("is-on"));
     if (hasIO) new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe($("#home"));
     setInterval(() => {
-      if (!heroVisible || document.hidden) return;
+      if (videoOn || !heroVisible || document.hidden) return;
       slides[current].classList.remove("is-on");
       current = (current + 1) % slides.length;
       slides[current].classList.add("is-on");
