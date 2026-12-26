@@ -93,7 +93,7 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- The sound: Music, Live and DJ sets as one carousel with tabs ---------- */
+  /* ---------- The sound: Music, DJ sets and Live as one carousel with tabs ---------- */
   const listen = $("[data-listen]");
   if (listen) {
     const track = $("[data-listen-track]");
@@ -143,6 +143,85 @@
     });
     const start = slides.findIndex((el) => "#" + el.id === location.hash);
     if (start >= 0) window.addEventListener("load", () => { show(start); toTop(); });
+  }
+
+  /* ---------- DJ sets: video carousel ----------
+     Swipe, or pick a set in the row below. The video plays in place, and stops when you move on. */
+  const reel = $("[data-set-reel]");
+  if (reel) {
+    const track = $("[data-set-track]", reel);
+    const row = $("[data-set-thumbs]", reel);
+    $$("[data-from]", track).forEach((el) => { if (Date.now() >= Date.parse(el.dataset.from)) el.hidden = false; });
+    const sets = $$(".latest-set", track).filter((el) => !el.hidden);
+    const stepSize = () => sets[1].offsetLeft - sets[0].offsetLeft;
+    const stop = (except) => sets.forEach((el) => {
+      const frame = $("iframe", el);
+      if (frame && el !== except) { frame.remove(); el.classList.remove("is-playing"); }
+    });
+    let current = 0;
+    let jumping = 0;
+    const thumbs = sets.map((el, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const img = document.createElement("img");
+      img.src = $("img", el).getAttribute("src");
+      img.alt = ""; img.loading = "lazy"; img.width = 960; img.height = 540;
+      const name = document.createElement("span");
+      name.textContent = el.dataset.short;
+      b.append(img, name);
+      b.addEventListener("click", () => go(i));
+      row.append(b);
+      return b;
+    });
+    row.style.setProperty("--n", sets.length);
+    const mark = (i) => {
+      current = Math.max(0, Math.min(i, sets.length - 1));
+      stop(sets[current]);
+      thumbs.forEach((b, n) => {
+        b.classList.toggle("is-active", n === current);
+        if (n === current) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+      sets.forEach((el, n) => { el.inert = n !== current; });
+    };
+    const go = (i) => {
+      i = Math.max(0, Math.min(i, sets.length - 1));
+      jumping = Date.now() + 700;
+      track.scrollTo({ left: i * stepSize(), behavior: reduceMotion ? "instant" : "smooth" });
+      mark(i);
+    };
+    // a set that just appeared pushes the others along: always open on the newest
+    track.scrollTo({ left: 0, behavior: "instant" });
+    mark(0);
+    track.addEventListener("scroll", () => {
+      if (Date.now() > jumping) { const i = Math.round(track.scrollLeft / stepSize()); if (i !== current) mark(i); }
+    }, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+      e.preventDefault();
+      go(current + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    window.addEventListener("resize", () => track.scrollTo({ left: current * stepSize(), behavior: "instant" }), { passive: true });
+    sets.forEach((el) => {
+      const media = $(".latest-set-media", el);
+      media.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // still opens YouTube in a new tab
+        e.preventDefault();
+        if ($("iframe", el)) return;
+        const frame = document.createElement("iframe");
+        frame.src = `https://www.youtube-nocookie.com/embed/${el.dataset.video}?autoplay=1&rel=0&playsinline=1`;
+        frame.title = $(".latest-set-title", el).textContent;
+        frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+        frame.allowFullscreen = true;
+        media.append(frame);
+        el.classList.add("is-playing");
+        document.dispatchEvent(new Event("s2d:player"));   // the site's own beat goes quiet
+      });
+    });
+    // leaving the DJ sets tab or the section stops the video
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { if (!en.isIntersecting) stop(); }).observe(reel);
+    }
   }
 
   /* ---------- Explore slider ---------- */

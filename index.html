@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261226b">
+  <link rel="stylesheet" href="styles.css?v=20261226c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,8 +63,8 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#story">Story</a></li>
           <li><a href="#music">Music</a></li>
-          <li><a href="#live">Live</a></li>
           <li><a href="#sets">Sets</a></li>
+          <li><a href="#live">Live</a></li>
           <li><a href="#connect">Connect</a></li>
         </ul>
         <ul class="socials menu-socials" aria-label="Follow Steve 2day">
@@ -153,17 +153,17 @@
       </div>
     </aside>
 
-<!-- ============ 03 THE SOUND: Music, Live and DJ sets as one carousel with tabs ============ -->
+<!-- ============ 03 THE SOUND: Music, DJ sets and Live as one carousel with tabs ============ -->
     <div class="listen" id="listen" data-listen>
       <div class="container listen-head">
         <div class="section-top listen-top">
           <h2 class="section-label"><span>03</span> The sound</h2>
-          <p class="section-intro">Three sides of the same sound. Original productions, live experimentation and DJ sets.</p>
+          <p class="section-intro">Three sides of the same sound. Original productions, DJ sets and live experimentation.</p>
         </div>
         <nav class="listen-tabs" aria-label="The sound">
           <a class="is-active" href="#music"><span class="tab-title"><span class="tab-long">Original </span>music</span></a>
-          <a href="#live"><span class="tab-title">Live</span></a>
           <a href="#sets"><span class="tab-title">DJ sets</span></a>
+          <a href="#live"><span class="tab-title">Live</span></a>
         </nav>
       </div>
       <div class="listen-track" data-listen-track>
@@ -249,11 +249,124 @@
       </div>
     </section>
 
-    <!-- ============ 05 LIVE ============ -->
+    <!-- ============ 05 DJ SETS ============ -->
+    <section class="section sets" id="sets" aria-labelledby="sets-title">
+      <div class="container">
+        <div class="section-top" data-reveal>
+          <h2 class="section-label" id="sets-title"><span>05</span> DJ sets</h2>
+          <p class="section-intro">UK garage shuffle in, groove techno out. Built to keep a room moving.</p>
+        </div>
+        <!-- Video carousel, newest first. New set: copy an <article>, change the YouTube id, photo, date and texts.
+             data-from: the set stays hidden until that moment (for videos that are scheduled on YouTube). -->
+        <div class="set-reel" data-set-reel data-reveal>
+          <div class="set-track" data-set-track tabindex="0" role="group" aria-label="Latest sets">
+            <article class="latest-set" data-video="V4aiXMFewW8" data-short="Shelter Sessions #17" data-from="2026-12-30T16:00:00+01:00" hidden>
+              <a class="latest-set-media" href="https://youtu.be/V4aiXMFewW8" target="_blank" rel="noopener" aria-label="Play PresidentBrie B2B Steve 2day">
+                <img src="Media/site/ss17-presidentbrie-steve2day.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">30 Dec 2026 · Shelter Sessions #17</p>
+                <h3 class="latest-set-title">PresidentBrie B2B Steve 2day</h3>
+                <p class="latest-set-text">Two DJs, one set of decks, over an hour of groove techno. Recorded in a hidden bunker in the Netherlands.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/V4aiXMFewW8" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                  <a href="https://soundcloud.com/beatsandstories/ss-17-presidentbrie-x-steve" target="_blank" rel="noopener">Listen on SoundCloud <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="latest-set" data-video="eNLmGXZHtac" data-short="September, part 2">
+              <a class="latest-set-media" href="https://youtu.be/eNLmGXZHtac" target="_blank" rel="noopener" aria-label="Play September, part 2">
+                <img src="Media/site/set-eNLmGXZHtac.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">30 Oct 2026 · Studio session · 34 min</p>
+                <h3 class="latest-set-title">September, part 2</h3>
+                <p class="latest-set-text">No tracklist, no plan. One camera on the decks, following wherever the groove goes.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/eNLmGXZHtac" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="latest-set" data-video="00mkURMHg1I" data-short="September, part 1">
+              <a class="latest-set-media" href="https://youtu.be/00mkURMHg1I" target="_blank" rel="noopener" aria-label="Play September, part 1">
+                <img src="Media/site/set-00mkURMHg1I.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">23 Oct 2026 · Studio session · 30 min</p>
+                <h3 class="latest-set-title">September, part 1</h3>
+                <p class="latest-set-text">A spontaneous groove techno session to close out September, picking tracks on the fly.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/00mkURMHg1I" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="latest-set" data-video="RVtj0RzKAbE" data-short="Midnight Court">
+              <a class="latest-set-media" href="https://youtu.be/RVtj0RzKAbE" target="_blank" rel="noopener" aria-label="Play Midnight Court">
+                <img src="Media/site/set-RVtj0RzKAbE.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">9 Oct 2026 · Outdoor session · 57 min</p>
+                <h3 class="latest-set-title">Midnight Court</h3>
+                <p class="latest-set-text">A basketball court in Arnhem after dark. No club, no stage, just concrete, streetlights and groove.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/RVtj0RzKAbE" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="latest-set" data-video="XvF5kUnlcIk" data-short="4 deck mode">
+              <a class="latest-set-media" href="https://youtu.be/XvF5kUnlcIk" target="_blank" rel="noopener" aria-label="Play 4 deck mode">
+                <img src="Media/site/set-XvF5kUnlcIk.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">6 Sep 2026 · Experiment · 1 hr 23 min</p>
+                <h3 class="latest-set-title">4 deck mode</h3>
+                <p class="latest-set-text">First time playing four decks on a two-deck system. Trial and error, inspired by Berlin’s underground.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/XvF5kUnlcIk" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="latest-set" data-video="Eej-5CNftHc" data-short="Shelter Sessions #13">
+              <a class="latest-set-media" href="https://youtu.be/Eej-5CNftHc" target="_blank" rel="noopener" aria-label="Play Shelter Sessions #13">
+                <img src="Media/site/set-Eej-5CNftHc.jpg" alt="" loading="lazy" width="960" height="540">
+                <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              </a>
+              <div class="latest-set-body">
+                <p class="release-kicker">14 Aug 2026 · Bunker set · 59 min</p>
+                <h3 class="latest-set-title">Shelter Sessions #13</h3>
+                <p class="latest-set-text">A slot opened up at the last minute, so I stepped into the bunker myself.</p>
+                <div class="streams">
+                  <a href="https://youtu.be/Eej-5CNftHc" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="set-thumbs" data-set-thumbs></div>
+        </div>
+        <div class="player player-photo" style="--img: url('Media/site/steve2day-hero.webp')" data-reveal>
+          <!-- The SoundCloud player loads when the section scrolls into view (or on click) -->
+          <button class="player-load" type="button" data-sc data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/steve2day&amp;color=%23e03a48&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=true" data-embed-title="Steve 2day on SoundCloud" data-embed-height="450">
+            <span class="player-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="player-text">
+              <span class="player-title">Play the sets here</span>
+              <span class="player-sub">Loads the SoundCloud player</span>
+            </span>
+          </button>
+        </div>
+        <a class="text-link" href="https://soundcloud.com/steve2day" target="_blank" rel="noopener" data-reveal>All sets on SoundCloud <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ============ 06 LIVE ============ -->
     <section class="section live" id="live" aria-labelledby="live-title">
       <div class="container">
         <div class="section-top" data-reveal>
-          <h2 class="section-label" id="live-title"><span>05</span> Becoming (a)live</h2>
+          <h2 class="section-label" id="live-title"><span>06</span> Becoming (a)live</h2>
           <p class="section-intro">Pads, loops and a kit. Taking the sound beyond the booth and into something more physical.</p>
         </div>
         <!-- One link until there are real live videos to show -->
@@ -269,42 +382,6 @@
             </div>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- ============ 06 DJ SETS ============ -->
-    <section class="section sets" id="sets" aria-labelledby="sets-title">
-      <div class="container">
-        <div class="section-top" data-reveal>
-          <h2 class="section-label" id="sets-title"><span>06</span> DJ sets</h2>
-          <p class="section-intro">UK garage shuffle in, groove techno out. Built to keep a room moving.</p>
-        </div>
-        <article class="latest-set" data-reveal>
-          <a class="latest-set-media" href="https://youtu.be/V4aiXMFewW8" target="_blank" rel="noopener" aria-label="Watch Shelter Sessions #17 on YouTube">
-            <img src="Media/site/ss17-presidentbrie-steve2day.jpg" alt="PresidentBrie and Steve 2day behind the decks in the bunker" loading="lazy" width="960" height="540">
-            <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </a>
-          <div class="latest-set-body">
-            <p class="release-kicker">Latest set · Shelter Sessions #17</p>
-            <h3 class="latest-set-title">PresidentBrie B2B Steve 2day</h3>
-            <p class="latest-set-text">Two DJs, one set of decks, over an hour of groove techno. Recorded in a hidden bunker in the Netherlands.</p>
-            <div class="streams">
-              <a href="https://youtu.be/V4aiXMFewW8" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
-              <a href="https://soundcloud.com/beatsandstories/ss-17-presidentbrie-x-steve" target="_blank" rel="noopener">Listen on SoundCloud <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <div class="player player-photo" style="--img: url('Media/site/steve2day-hero.webp')" data-reveal>
-          <!-- The SoundCloud player loads when the section scrolls into view (or on click) -->
-          <button class="player-load" type="button" data-sc data-embed="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/steve2day&amp;color=%23e03a48&amp;auto_play=true&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;visual=true" data-embed-title="Steve 2day on SoundCloud" data-embed-height="450">
-            <span class="player-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="player-text">
-              <span class="player-title">Play the sets here</span>
-              <span class="player-sub">Loads the SoundCloud player</span>
-            </span>
-          </button>
-        </div>
-        <a class="text-link" href="https://soundcloud.com/steve2day" target="_blank" rel="noopener" data-reveal>All sets on SoundCloud <span aria-hidden="true">↗</span></a>
       </div>
     </section>
       </div>
@@ -403,8 +480,8 @@
           <ul class="footer-nav">
             <li><a href="#story">Story</a></li>
             <li><a href="#music">Music</a></li>
-            <li><a href="#live">Live</a></li>
             <li><a href="#sets">Sets</a></li>
+            <li><a href="#live">Live</a></li>
             <li><a href="#connect">Connect</a></li>
           </ul>
         </nav>
@@ -424,6 +501,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261226b" defer></script>
+  <script src="main.js?v=20261226c" defer></script>
 </body>
 </html>

@@ -1999,3 +1999,33 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat-links { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cat-cover img, .cat-list button { transition: none; } }
+
+/* ---------- DJ sets: video carousel ----------
+   One set at a time, with a row of all sets below it. */
+.set-reel { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.set-track {
+  display: flex; gap: var(--gutter); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.set-track::-webkit-scrollbar { display: none; }
+.set-track:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: -1px; }
+.set-track > .latest-set { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.set-track > .latest-set[hidden] { display: none; }
+.set-track iframe { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: #000; }
+.set-thumbs { display: grid; align-items: start; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: clamp(0.5rem, 1.4vw, 1.25rem); margin-top: clamp(1rem, 2.4vw, 2rem); }
+.set-thumbs button {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  color: var(--c-muted); font: 400 0.75rem/1.5 var(--f-mono); transition: color 200ms ease;
+}
+.set-thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; opacity: 0.45; border-bottom: 2px solid transparent; transition: opacity 250ms ease, border-color 250ms ease; }
+.set-thumbs span { display: block; margin-top: 0.6rem; }
+.set-thumbs button:hover, .set-thumbs .is-active { color: var(--c-text); }
+.set-thumbs button:hover img { opacity: 0.8; }
+.set-thumbs .is-active img { opacity: 1; border-bottom-color: var(--c-red); }
+.set-thumbs button:focus-visible { outline: 1px solid var(--c-line-strong); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .set-reel { margin-bottom: 1.5rem; }
+  .set-reel .release-kicker { font-size: 0.6875rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .set-thumbs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .set-thumbs button { min-height: 44px; }
+}
