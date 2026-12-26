@@ -7,6 +7,8 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
   </url>
   <url>
@@ -16,6 +18,8 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
   </url>
   <url>
@@ -25,6 +29,8 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
   </url>
   <url>
@@ -34,6 +40,30 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
+  </url>
+  <url>
+    <loc>https://www.steve2day.com/fr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.steve2day.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
+  </url>
+  <url>
+    <loc>https://www.steve2day.com/it/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.steve2day.com/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.steve2day.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.steve2day.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.steve2day.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.steve2day.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.steve2day.com/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.steve2day.com/"/>
   </url>
 </urlset>

@@ -1,4 +1,4 @@
-// Makes /nl/ /de/ /es/ (ACTIVE in translations.mjs) from the English index.html.
+// Makes /nl/ /de/ /es/ /fr/ /it/ (ACTIVE in translations.mjs) from the English index.html.
 // Run after every change to index.html:  node i18n/build.mjs
 // Text without a translation stays English and is listed, so nothing breaks.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";

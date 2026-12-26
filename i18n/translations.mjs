@@ -4,7 +4,7 @@ export const ORDER = ["nl", "de", "es", "pt", "it", "fr", "pl"];
 // The languages that are on the site. The others are translated and ready: to switch one on,
 // add it here, add its two links in index.html (hreflang and language menu) and in llms.txt,
 // and a flag in Media/site/flag-xx.svg, then build.
-export const ACTIVE = ["nl", "de", "es"];
+export const ACTIVE = ["nl", "de", "es", "fr", "it"];
 
 export const TEXT = {
   // --- page info (Google, link previews)
