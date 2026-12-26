@@ -1863,21 +1863,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .listen-track { transition: none; } }
 
 /* ---------- Quotes: one line of my own between two sections ---------- */
-.quote { position: relative; padding: clamp(5rem, 11vw, 9rem) 0; background: var(--c-bg); border-top: 1px solid var(--c-line); }
+.quote { position: relative; padding: clamp(3rem, 6vw, 4.5rem) 0; background: var(--c-bg); border-top: 1px solid var(--c-line); }
 .quote + .section, .quote + .listen { border-top: 1px solid var(--c-line); }
-.quote-text { font: 900 clamp(2.25rem, 7vw, 6rem)/0.98 var(--f-display); letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance;
-  text-align: center; padding-right: 0.03em; }   /* the padding balances the tight letter-spacing */
+.quote-text { font: 400 clamp(1rem, 1.25vw, 1.125rem)/1.6 var(--f-mono); letter-spacing: 0.08em; color: #D3D7DC;
+  text-align: center; padding-left: 0.08em; }   /* small and quiet; the padding balances the letter-spacing */
+.quote-key { color: var(--c-red); }   /* one word per note, same red as the line */
 @media (max-width: 520px) {
-  .quote { padding: 3.5rem 0; }
+  .quote { padding: 2.5rem 0; }
   .quote > .container { padding-inline: 2rem; }   /* same on both sides: exactly in the middle, clear of the red line */
-  .quote-text { font-size: clamp(1.75rem, 9.2vw, 2.25rem); }
+  .quote-text { font-size: 0.9375rem; letter-spacing: 0.04em; padding-left: 0.04em; }
 }
 
 /* phones: more space between the Spotify player and the featured track */
 @media (max-width: 520px) { .listen .release { gap: 2.5rem; } }
 
 /* ---------- The sound: the carousel on tablets and desktops ----------
-   Three photo tabs with the open one lit; the content slides sideways below. */
+   Three plain names with the open one lit; the content slides sideways below. */
 .listen { display: block; border-top: 1px solid var(--c-line); background: var(--g-left); }
 .listen-head { display: block; }
 @media (max-width: 520px) {
@@ -1889,27 +1890,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (min-width: 521px) {
   .listen { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
   .listen .listen-top { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .listen-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 1.7vw, 1.5rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .listen-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(1.75rem, 4vw, 3.5rem); margin-bottom: clamp(2rem, 3.5vw, 3rem); }
   .listen-tabs a {
-    position: relative; display: grid; place-items: center; overflow: hidden;
-    height: clamp(6.5rem, 12vw, 10.5rem); border: 1px solid var(--c-line);
-    color: var(--c-text); text-decoration: none; text-align: center;
-  }
-  .listen-tabs a::before {
-    content: ""; position: absolute; inset: 0;
-    background: var(--img) var(--img-pos, center) / cover no-repeat;
-    filter: grayscale(1) brightness(0.35);
-    transition: filter 400ms ease, transform 900ms var(--ease);
+    position: relative; display: grid; place-items: center; min-height: 48px;
+    color: var(--c-muted); text-decoration: none; transition: color 250ms ease;
   }
   .listen-tabs a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
     background: var(--c-red); transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease);
   }
-  .listen-tabs a:hover::before { filter: grayscale(0.3) brightness(0.5); transform: scale(1.04); }
-  .listen-tabs a.is-active { border-color: var(--c-line-strong); }
-  .listen-tabs a.is-active::before { filter: grayscale(0) brightness(0.6); }
+  .listen-tabs a:hover, .listen-tabs a.is-active { color: var(--c-text); }
   .listen-tabs a.is-active::after { transform: scaleX(1); }
-  .tab-title { position: relative; font: 900 clamp(1.05rem, 2vw, 1.75rem)/1.05 var(--f-display); letter-spacing: -0.02em; text-transform: uppercase; }
+  .tab-title { font: 900 clamp(1.25rem, 2vw, 1.75rem)/1.05 var(--f-display); letter-spacing: -0.02em; text-transform: uppercase; }
 
   .listen-track {
     display: flex; align-items: flex-start; gap: var(--gutter);
@@ -1924,9 +1916,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .listen-track .section-top { display: none; }
   .listen .videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
 }
-@media (prefers-reduced-motion: reduce) { .listen-track, .listen-tabs a::before, .listen-tabs a::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .listen-track, .listen-tabs a, .listen-tabs a::after { transition: none; } }
 
-/* Live: one block with a link; slim focus ring on the photo tabs */
+/* Live: one block with a link; slim focus ring on the names */
 .live-now { margin-bottom: 0; }
 .live-now .latest-set-media { isolation: isolate; aspect-ratio: 3 / 2; }
 .live-now .latest-set-media img { filter: saturate(0.7) contrast(1.1); }
