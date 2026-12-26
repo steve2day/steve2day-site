@@ -794,6 +794,85 @@
     });
   }
 
+  /* Original music: the catalogue list plays each track through a hidden SoundCloud widget */
+  const cat = document.querySelector("[data-catalogue]");
+  if (cat) {
+    const rows = Array.from(cat.querySelectorAll(".cat-list li"));
+    const img = cat.querySelector("[data-cat-img]"), toggle = cat.querySelector("[data-cat-toggle]");
+    const btnOf = (i) => rows[i].querySelector("button");
+    const nameOf = (i) => rows[i].querySelector(".cat-title").textContent;
+    const labelOf = (i) => nameOf(i) + ", " + rows[i].querySelector(".cat-sub").textContent;
+    const src = (i) => "https://w.soundcloud.com/player/?url=" + encodeURIComponent(btnOf(i).dataset.track) + "&auto_play=false&visual=false";
+    let current = 0, playing = false, widget = null, ready = false, wanted = false, booting = null;
+
+    const paint = () => {
+      rows.forEach((li, i) => {
+        const on = playing && i === current;
+        li.classList.toggle("is-current", i === current);
+        li.querySelector(".cat-icon").innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+        btnOf(i).setAttribute("aria-label", (on ? "Pause " : "Play ") + labelOf(i));
+        if (i !== current) li.querySelector(".cat-bar span").style.transform = "";
+      });
+      cat.querySelector(".cat-play").innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      toggle.setAttribute("aria-label", (playing ? "Pause " : "Play ") + labelOf(current));
+    };
+    const boot = () => {
+      if (booting) return booting;
+      const f = document.createElement("iframe");
+      f.className = "sc-frame";
+      f.title = "Steve 2day on SoundCloud";
+      f.allow = "autoplay; encrypted-media";
+      f.setAttribute("aria-hidden", "true");
+      f.tabIndex = -1;
+      f.src = src(current);
+      cat.appendChild(f);
+      let loaded = current;
+      booting = loadScApi().then(() => {
+        const E = window.SC.Widget.Events;
+        widget = window.SC.Widget(f);
+        widget.bind(E.READY, () => {
+          ready = true;
+          if (loaded !== current) { loaded = current; widget.load(btnOf(current).dataset.track, { auto_play: wanted }); }
+          else if (wanted) widget.play();
+        });
+        widget.bind(E.PLAY, () => { playing = true; paint(); document.dispatchEvent(new Event("s2d:player")); });
+        widget.bind(E.PAUSE, () => { playing = false; paint(); });
+        widget.bind(E.FINISH, () => { if (current < rows.length - 1) select(current + 1, true); else { playing = false; paint(); } });
+        widget.bind(E.PLAY_PROGRESS, (e) => {
+          rows[current].querySelector(".cat-bar span").style.transform = `scaleX(${e.relativePosition || 0})`;
+        });
+      }).catch(() => { booting = null; f.remove(); if (wanted) window.open(btnOf(current).dataset.track, "_blank", "noopener"); });
+      return booting;
+    };
+    const select = (i, play) => {
+      const changed = i !== current;
+      wanted = play;
+      if (changed) {
+        current = i;
+        playing = false;
+        const b = btnOf(i);
+        img.classList.add("is-swapping");
+        img.onload = img.onerror = () => img.classList.remove("is-swapping");
+        img.src = b.dataset.cover;
+        img.alt = "Cover of " + nameOf(i);
+        cat.querySelector("[data-cat-spotify]").href = b.dataset.spotify;
+        cat.querySelector("[data-cat-soundcloud]").href = b.dataset.track;
+        paint();
+      }
+      if (!ready) { boot(); return; }
+      if (changed) widget.load(btnOf(i).dataset.track, { auto_play: play });
+      else widget.toggle();
+    };
+    rows.forEach((li, i) => btnOf(i).addEventListener("click", () => select(i, true)));
+    toggle.addEventListener("click", () => select(current, true));
+    paint();
+    // get the player ready when the list comes near, so the first click plays right away
+    if ("IntersectionObserver" in window) {
+      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); boot(); } }, { rootMargin: "400px 0px" });
+      near.observe(cat);
+    }
+  }
+
   const playerButtons = document.querySelectorAll(".player-load[data-embed]");
   playerButtons.forEach((b) => b.addEventListener("click", () => loadPlayer(b, true)));
   if ("IntersectionObserver" in window) {
