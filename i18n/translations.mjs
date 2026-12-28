@@ -1,5 +1,5 @@
 // English text on the site -> its translations, in this order.
-// Track and set titles, "Addicted to groove" and "Becoming (a)live" stay English on purpose.
+// Track and set titles, "Grooving my way forward" and "Becoming (a)live" stay English on purpose.
 export const ORDER = ["nl", "de", "es", "pt", "it", "fr", "pl"];
 // The languages that are on the site. The others are translated and ready: to switch one on,
 // add it here, add its two links in index.html (hreflang and language menu) and in llms.txt,
@@ -156,4 +156,4 @@ export const MONTHS = {
 export const HOUR = { nl: "uur", de: "Std.", es: "h", pt: "h", it: "h", fr: "h", pl: "godz." };
 
 // Names and codes that are the same in every language.
-export const SAME = /^(DJ|Steve|2day|Steve 2day.*|PresidentBrie.*|Beats &amp; Stories|&copy; Beats &amp; Stories|Spotify|SoundCloud|YouTube|Instagram|TikTok|Addicted to groove|Becoming \(a\)live|Give Me Some Claps|Ocean Breath|City Skyline|September, part \d+|Midnight Court|4 deck mode|Shelter Sessions #\d+|\d+ min|[\d:|↗]+|EN|English|Nederlands|Deutsch|Español|Português|Italiano|Français|Polski)$/;
+export const SAME = /^(DJ|Steve|2day|Steve 2day.*|PresidentBrie.*|Beats &amp; Stories|&copy; Beats &amp; Stories|Spotify|SoundCloud|YouTube|Instagram|TikTok|Grooving my way forward|Becoming \(a\)live|Give Me Some Claps|Ocean Breath|City Skyline|September, part \d+|Midnight Court|4 deck mode|Shelter Sessions #\d+|\d+ min|[\d:|↗]+|EN|English|Nederlands|Deutsch|Español|Português|Italiano|Français|Polski)$/;

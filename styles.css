@@ -990,7 +990,7 @@ ul { margin: 0; padding: 0; list-style: none; }
                calc(1100ms + var(--w, 0) * 484ms + var(--wc, 0) * 26ms) both;
   }
   .intro .hero-tagline::before {
-    animation: grow-x 484ms var(--ease) 900ms both, line-kick 484ms ease-out 1100ms 3;
+    animation: grow-x 484ms var(--ease) 900ms both, line-kick 484ms ease-out 1100ms 4;
   }
   @keyframes letter-drop {
     0%   { opacity: 0; transform: translateY(-0.9em) scaleY(1.15); filter: blur(3px); }
@@ -2045,3 +2045,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 860px) { .header-inner { grid-template-columns: 1fr auto auto auto; } }
 @media (max-width: 520px) { .header-inner { grid-template-columns: 1fr auto auto; } }
+
+/* ---- Slogan on small phones: tighter letters, so it stays on one line ---- */
+@media (max-width: 400px) {
+  .hero-tagline {
+    --ls: clamp(0.1em, calc((100vw - 66px) / 24 - 0.6em), 0.35em);
+    letter-spacing: var(--ls);
+    padding-left: var(--ls);
+    white-space: nowrap;
+  }
+  .hero-tagline::before { margin-inline: auto; left: calc(var(--ls) / -2); }
+}

@@ -376,7 +376,7 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
         ch.style.setProperty("--wc", wc++);
       });
       // when the intro has landed, start the slow groove wave
-      setTimeout(() => tagline.classList.add("is-grooving"), 3200);
+      setTimeout(() => tagline.classList.add("is-grooving"), 3700);
     }
     // Explore card titles: letters lift on hover
     $$(".card-title").forEach(splitLetters);
