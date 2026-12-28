@@ -1978,7 +1978,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cat-icon svg { width: 18px; height: 18px; fill: var(--c-muted); transition: fill 200ms ease; }
   .cat-list button:hover .cat-icon svg, .cat-list .is-current .cat-icon svg { fill: var(--c-red); }
   .cat-name { display: grid; gap: 0.35rem; }
-  .cat-title { font: 900 clamp(1.125rem, 2.3vw, 1.875rem)/1 var(--f-display); letter-spacing: -0.02em; text-transform: uppercase; }
+  .cat-title { font: 900 clamp(1rem, 1.6vw, 1.25rem)/1.1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; }
   .cat-sub, .cat-year, .cat-time { font: 400 0.8125rem/1.4 var(--f-mono); color: var(--c-muted); }
   .cat-time { text-align: right; }
   .cat-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
