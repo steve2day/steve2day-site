@@ -2056,3 +2056,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
   .hero-tagline::before { margin-inline: auto; left: calc(var(--ls) / -2); }
 }
+
+/* ---- Track and set titles on phones: one calm size in all three tabs, on one line ---- */
+@media (max-width: 520px) {
+  .release-title, .latest-set-title { font-size: clamp(1rem, 5.1vw, 1.25rem); line-height: 1.15; letter-spacing: -0.02em; }
+}
