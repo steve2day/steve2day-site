@@ -844,7 +844,7 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
     const nameOf = (i) => rows[i].querySelector(".cat-title").textContent;
     const labelOf = (i) => nameOf(i) + ", " + rows[i].querySelector(".cat-sub").textContent;
     const src = (i) => "https://w.soundcloud.com/player/?url=" + encodeURIComponent(btnOf(i).dataset.track) + "&auto_play=false&visual=false";
-    let current = 0, playing = false, widget = null, ready = false, wanted = false, booting = null;
+    let current = 0, playing = false, widget = null, ready = false, wanted = false, booting = null, frame = null, waiting = 0, moving = false;
 
     const paint = () => {
       rows.forEach((li, i) => {
@@ -857,9 +857,15 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
       cat.querySelector(".cat-play").innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
       toggle.setAttribute("aria-label", tr(playing ? "Pause " : "Play ") + labelOf(current));
     };
+    // some phones refuse to start a hidden player: then show the player itself, so a tap in it always works
+    const expectSound = () => {
+      clearTimeout(waiting);
+      moving = false;
+      waiting = setTimeout(() => { if (!moving && frame) frame.classList.add("is-shown"); }, 4000);
+    };
     const boot = () => {
       if (booting) return booting;
-      const f = document.createElement("iframe");
+      const f = frame = document.createElement("iframe");
       f.className = "sc-frame";
       f.title = "Steve 2day on SoundCloud";
       f.allow = "autoplay; encrypted-media";
@@ -880,6 +886,7 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
         widget.bind(E.PAUSE, () => { playing = false; paint(); });
         widget.bind(E.FINISH, () => { if (current < rows.length - 1) select(current + 1, true); else { playing = false; paint(); } });
         widget.bind(E.PLAY_PROGRESS, (e) => {
+          if (e.currentPosition > 0) moving = true;
           rows[current].querySelector(".cat-bar span").style.transform = `scaleX(${e.relativePosition || 0})`;
         });
       }).catch(() => { booting = null; f.remove(); if (wanted) window.open(btnOf(current).dataset.track, "_blank", "noopener"); });
@@ -887,6 +894,7 @@ const tr = (s) => (window.S2D_TEXT && window.S2D_TEXT[s]) || s;
     };
     const select = (i, play) => {
       const changed = i !== current;
+      if (play && (changed || !playing)) expectSound(); else clearTimeout(waiting);
       wanted = play;
       if (changed) {
         current = i;

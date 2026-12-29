@@ -1721,12 +1721,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   .story-inner { gap: 1.5rem; }
   .story-copy p + p { margin-top: 0.85rem; }
 
-  .release { gap: 1.25rem; }
   .player-tall .player-load { flex-direction: row; text-align: left; gap: 1rem; }
   .player-tall .player-icon { width: 52px; height: 52px; flex: none; }
   .player-tall .player-icon svg { width: 22px; height: 22px; }
   .player-tall .player-title { font-size: 1.125rem; }
-  .release-title { font-size: 2rem; }
   .streams { margin-top: 0.75rem; }
   .extras { margin-top: 1rem; }
   .extras a { padding: 0.7rem 0; }
@@ -1772,7 +1770,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) {
   .section > .container { padding-left: 2.25rem; }
   .videos { margin-left: -2.25rem; padding-left: 2.25rem; scroll-padding-left: 2.25rem; }
-  .release .streams { column-gap: 1.1rem; }
 }
 
 /* ---------- Music, DJ sets and Live: one swipe carousel on phones ----------
@@ -1861,8 +1858,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .quote-text { font-size: 1.0625rem; }
 }
 
-/* phones: more space between the Spotify player and the featured track */
-@media (max-width: 520px) { .listen .release { gap: 2.5rem; } }
 
 /* ---------- The sound: the carousel on tablets and desktops ----------
    Three plain names with the open one lit; the content slides sideways below. */
@@ -1942,48 +1937,58 @@ ul { margin: 0; padding: 0; list-style: none; }
   .scroll-cue-line { height: clamp(32px, calc(24vh - 125px), 110px); }
 }
 
-/* ---------- Original music on tablets and desktops: the whole catalogue ----------
-   One cover, every release as an equal row. Phones keep the compact Spotify player. */
-.catalogue { display: none; }
-@media (min-width: 521px) {
-  .music .release { display: none; }
-  .catalogue {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    grid-template-rows: 1fr auto;
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
-  }
-  .cat-cover {
-    position: relative; grid-row: 1 / 3; align-self: start; display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden;
-    border: 1px solid var(--c-line); background: var(--c-primary); color: var(--c-text); cursor: pointer;
-  }
-  .cat-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease), opacity 250ms ease; }
-  .cat-cover:hover img { transform: scale(1.03); }
-  .cat-cover img.is-swapping { opacity: 0; }
-  .cat-play {
-    position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 56px; height: 56px;
-    border-radius: 50%; background: var(--c-red); transition: background-color 200ms ease;
-  }
-  .cat-cover:hover .cat-play { background: var(--c-accent); }
-  .cat-play svg { width: 22px; height: 22px; fill: currentColor; }
+/* ---------- Original music: the whole catalogue ----------
+ One cover, every release as an equal row. */
+.catalogue {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.cat-cover {
+  position: relative; grid-row: 1 / 3; align-self: start; display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden;
+  border: 1px solid var(--c-line); background: var(--c-primary); color: var(--c-text); cursor: pointer;
+}
+.cat-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease), opacity 250ms ease; }
+.cat-cover:hover img { transform: scale(1.03); }
+.cat-cover img.is-swapping { opacity: 0; }
+.cat-play {
+  position: absolute; left: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--c-red); transition: background-color 200ms ease;
+}
+.cat-cover:hover .cat-play { background: var(--c-accent); }
+.cat-play svg { width: 22px; height: 22px; fill: currentColor; }
 
-  .cat-list { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
-  .cat-list li { position: relative; display: grid; border-bottom: 1px solid var(--c-line); }
-  .cat-list button {
-    display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto 3rem; gap: 1rem; align-items: center;
-    width: 100%; min-height: 5.25rem; padding: 0.75rem 0; border: 0; background: none; color: var(--c-text);
-    text-align: left; cursor: pointer; transition: padding 300ms var(--ease);
-  }
-  .cat-list button:hover { padding-left: 0.5rem; }
-  .cat-list button:focus-visible, .cat-cover:focus-visible { outline: 1px solid var(--c-text); outline-offset: -4px; }
-  .cat-icon svg { width: 18px; height: 18px; fill: var(--c-muted); transition: fill 200ms ease; }
-  .cat-list button:hover .cat-icon svg, .cat-list .is-current .cat-icon svg { fill: var(--c-red); }
-  .cat-name { display: grid; gap: 0.35rem; }
-  .cat-title { font: 900 clamp(1rem, 1.6vw, 1.25rem)/1.1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; }
-  .cat-sub, .cat-year, .cat-time { font: 400 0.8125rem/1.4 var(--f-mono); color: var(--c-muted); }
-  .cat-time { text-align: right; }
-  .cat-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
-  .cat-bar span { display: block; height: 100%; background: var(--c-red); transform: scaleX(0); transform-origin: left; }
-  .cat-links { margin-top: 1rem; }
+.cat-list { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
+.cat-list li { position: relative; display: grid; border-bottom: 1px solid var(--c-line); }
+.cat-list button {
+  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto 3rem; gap: 1rem; align-items: center;
+  width: 100%; min-height: 5.25rem; padding: 0.75rem 0; border: 0; background: none; color: var(--c-text);
+  text-align: left; cursor: pointer; transition: padding 300ms var(--ease);
+}
+@media (hover: hover) { .cat-list button:hover { padding-left: 0.5rem; } }
+.cat-list button:focus-visible, .cat-cover:focus-visible { outline: 1px solid var(--c-text); outline-offset: -4px; }
+.cat-icon svg { width: 18px; height: 18px; fill: var(--c-muted); transition: fill 200ms ease; }
+.cat-list button:hover .cat-icon svg, .cat-list .is-current .cat-icon svg { fill: var(--c-red); }
+.cat-name { display: grid; gap: 0.35rem; }
+.cat-title { font: 900 clamp(1rem, 1.6vw, 1.25rem)/1.1 var(--f-display); letter-spacing: -0.01em; text-transform: uppercase; }
+.cat-sub, .cat-year, .cat-time { font: 400 0.8125rem/1.4 var(--f-mono); color: var(--c-muted); }
+.cat-time { text-align: right; }
+.cat-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
+.cat-bar span { display: block; height: 100%; background: var(--c-red); transform: scaleX(0); transform-origin: left; }
+.cat-links { margin-top: 1rem; }
+/* the SoundCloud player itself, only shown when a browser refuses to start the hidden one */
+.catalogue .sc-frame.is-shown { position: static; grid-column: 1 / -1; width: 100%; height: 120px; margin-top: 1rem; opacity: 1; pointer-events: auto; }
+/* phones: a wide cover, as in the DJ sets tab, with the list below it */
+@media (max-width: 520px) {
+  .catalogue { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .cat-cover { grid-row: auto; aspect-ratio: 16 / 9; }
+  .cat-play { left: 0.75rem; bottom: 0.75rem; width: 48px; height: 48px; }
+  .cat-list { margin-top: 1rem; }
+  .cat-list button { grid-template-columns: 1.125rem minmax(0, 1fr) auto; gap: 0.75rem; min-height: 3.875rem; padding: 0.5rem 0; }
+  .cat-year { display: none; }
+  .cat-name { gap: 0.2rem; }
+  .cat-title { font-size: 1rem; }
+  .cat-sub, .cat-time { font-size: 0.6875rem; }
 }
 @media (prefers-reduced-motion: reduce) { .cat-cover img, .cat-list button { transition: none; } }
 
@@ -2059,5 +2064,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---- Track and set titles on phones: one calm size in all three tabs, on one line ---- */
 @media (max-width: 520px) {
-  .release-title, .latest-set-title { font-size: clamp(1rem, 5.1vw, 1.25rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .latest-set-title { font-size: clamp(1rem, 5.1vw, 1.25rem); line-height: 1.15; letter-spacing: -0.02em; }
 }
