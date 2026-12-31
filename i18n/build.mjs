@@ -1,7 +1,7 @@
 // Makes /nl/ /de/ /es/ /fr/ /it/ (ACTIVE in translations.mjs) from the English index.html.
 // Run after every change to index.html:  node i18n/build.mjs
 // Text without a translation stays English and is listed, so nothing breaks.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { ORDER, ACTIVE, TEXT, HTML, SCRIPT, MONTHS, HOUR, SAME } from "./translations.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -36,7 +36,9 @@ for (const [n, lang] of ORDER.entries()) {
   const keepSpace = (s) => s.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_, a, t, b) => a + (t ? translate(t) : "") + b);
 
   let page = source;
-  for (const [en, tr] of Object.entries(HTML)) page = swap(page, en, `<!--keep-->${tr[n]}<!--/keep-->`);
+  // lines from the newest poem (journal/build.mjs) stay in the language they were written in
+  page = page.replace(/<p class="quote-text" data-poem[\s\S]*?<\/p>/g, (p) => `<!--keep-->${p}<!--/keep-->`);
+  for (const [en, tr] of Object.entries(HTML)) if (page.includes(en) || !(en.includes("quote-key") && page.includes("data-poem"))) page = swap(page, en, `<!--keep-->${tr[n]}<!--/keep-->`);
 
   // comments, scripts and kept pieces pass through; text and readable attributes are translated
   page = page.replace(/<!--keep-->([\s\S]*?)<!--\/keep-->|<!--[\s\S]*?-->|<script[\s\S]*?<\/script>|<[^>]+>|[^<]+/g, (tok, kept) => {
@@ -82,6 +84,10 @@ ${langs.map((l) => `  <url>
     <lastmod>${today}</lastmod>
 ${langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${loc(a)}"/>`).join("\n")}
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>
+  </url>`).join("\n")}
+${["", ...readdirSync(new URL("journal/posts/", root)).filter((f) => f.endsWith(".txt")).map((f) => f.slice(11, -4) + "/")].map((p) => `  <url>
+    <loc>${SITE}words/${p}</loc>
+    <lastmod>${today}</lastmod>
   </url>`).join("\n")}
 </urlset>
 `);

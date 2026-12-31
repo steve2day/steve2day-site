@@ -2066,3 +2066,37 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) {
   .latest-set-title { font-size: clamp(1rem, 5.1vw, 1.25rem); line-height: 1.15; letter-spacing: -0.02em; }
 }
+
+/* ---- Words page (/words/): the weekly journal ---- */
+.words-page .header-inner { grid-template-columns: 1fr auto; }
+.words-page .back { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font: 500 0.8125rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+.words-page .back:hover { color: var(--c-red); }
+.writing { min-height: calc(100svh - 9rem); max-width: 46rem; margin-inline: auto; padding: clamp(8.5rem, 16vw, 12rem) var(--gutter) clamp(4rem, 10vw, 7rem); }
+.writing h1 { font: 900 clamp(2.75rem, 8vw, 5rem)/1 var(--f-display); letter-spacing: -0.035em; }
+.writing-intro { max-width: 36ch; margin-top: 1.75rem; font: 400 1rem/1.8 var(--f-mono); color: var(--c-muted); }
+.entry { margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 1.75rem; border-top: 1px solid var(--c-line); scroll-margin-top: 5rem; }
+.entry-meta { font: 500 0.75rem var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-red); }
+.entry h2 { margin-top: 0.75rem; font: 900 clamp(1.5rem, 4vw, 2.125rem)/1.1 var(--f-display); letter-spacing: -0.02em; }
+.entry-text { margin-top: 1.75rem; }
+.entry-text p { font: 400 1.0625rem/1.8 var(--f-mono); color: var(--c-text); }
+.entry-text p + p { margin-top: 1.4rem; }
+.entry-text.verse p { font-size: clamp(1.1875rem, 3vw, 1.5rem); line-height: 1.65; }
+.entry-text.verse + .entry-text { margin-top: 2.5rem; }
+.entry-text.verse + .entry-text p { color: var(--c-muted); }
+.words-page .site-footer { padding: 2rem 0; }
+.words-page .site-footer .footer-copy { margin: 0; text-align: center; }
+.quote-more { display: flex; justify-content: center; align-items: center; gap: 0.5em; width: fit-content; min-height: 44px; margin: 0.75rem auto 0; font: 500 0.8125rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--c-muted); transition: color 200ms ease; }
+.quote-link { display: block; width: fit-content; margin-inline: auto; text-decoration: none; }
+.quote-link:hover .quote-more { color: var(--c-red); }
+.entry h2 a { text-decoration: none; }
+.entry h2 a:hover, .earlier a:hover h3, .weeks a:hover { color: var(--c-red); }
+.earlier { margin-top: clamp(4rem, 9vw, 7rem); }
+.earlier h2 { font: 500 0.8125rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
+.earlier ul { margin-top: 1.25rem; border-bottom: 1px solid var(--c-line); }
+.earlier li a { display: block; padding: 1.5rem 0; border-top: 1px solid var(--c-line); text-decoration: none; }
+.earlier h3 { margin-top: 0.5rem; font: 900 1.25rem/1.2 var(--f-display); letter-spacing: -0.02em; transition: color 200ms ease; }
+.earlier-line { margin-top: 0.4rem; font: 400 0.9375rem/1.6 var(--f-mono); color: var(--c-muted); }
+.entry-page h1 { margin-top: 1rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.05; }
+.entry-page .entry-text:first-child { margin-top: 2.5rem; }
+.weeks { display: flex; justify-content: space-between; margin-top: clamp(3.5rem, 8vw, 6rem); padding-top: 1rem; border-top: 1px solid var(--c-line); }
+.weeks a { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font: 500 0.8125rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
